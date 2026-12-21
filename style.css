@@ -397,11 +397,11 @@ footer a{color:#fff}
 .promise{position:relative}
 .halo{position:absolute;inset:-3px;border-radius:21px;pointer-events:none;opacity:0;filter:blur(9px);z-index:-1}
 .halo i{position:absolute;inset:0;border-radius:inherit;padding:5px;
-  background:conic-gradient(from var(--a),transparent 0 62%,rgba(235,93,96,.25) 74%,rgba(235,93,96,.75) 86%,rgba(255,150,140,.25) 94%,transparent 100%);
+  background:conic-gradient(from var(--a),transparent 0 52%,rgba(255,255,255,.10) 66%,rgba(255,215,210,.28) 80%,rgba(235,93,96,.6) 91%,rgba(235,93,96,.3) 96%,transparent 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .halo-fine{inset:-1px;border-radius:19px;filter:none;z-index:0}
-.halo-fine i{padding:1px;opacity:.45}
+.halo-fine i{padding:1px;opacity:.4}
 .js .promise.in .halo{animation:haloin 1.2s .7s ease both,spin 9s .7s linear infinite}
-@keyframes haloin{to{opacity:1}}
+@keyframes haloin{to{opacity:.8}}
 @keyframes spin{from{--a:0deg}to{--a:360deg}}
 @media (prefers-reduced-motion:reduce){.halo{display:none}}
