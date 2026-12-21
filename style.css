@@ -343,3 +343,29 @@ footer a{color:#fff}
 .steps li:before{transition:background .4s,transform .4s;box-shadow:0 0 0 6px #fff}
 .js .steps li.on:before{background:var(--red);transform:scale(1.08)}
 @media (max-width:640px){.shine{font-size:13px;letter-spacing:.14em}}
+
+/* grands écrans : le contenu s'élargit au lieu de rester resserré au centre */
+@media (min-width:1400px){
+  .wrap{max-width:1320px;padding:0 40px}
+  .narrow{max-width:880px}
+  .cmp,.var{max-width:1120px}
+  .for-l{max-width:1040px}
+}
+@media (min-width:1700px){
+  .wrap{max-width:min(1560px,86vw);padding:0 48px}
+  .narrow{max-width:980px}
+  .cmp,.var{max-width:1280px}
+  .for-l{max-width:1180px}
+  body{font-size:18px}
+  .intro{font-size:20px}
+  h2{font-size:clamp(44px,2.7vw,54px)}
+  h1{font-size:clamp(76px,4.4vw,92px)}
+  section{padding:120px 0}
+  .grid2,.grid3{gap:36px}
+}
+@media (min-width:2200px){
+  .wrap{max-width:1840px}
+  body{font-size:19px}
+  .intro{font-size:22px}
+  .cmp,.var{max-width:1480px}
+}
