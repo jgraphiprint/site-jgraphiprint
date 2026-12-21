@@ -496,3 +496,10 @@ nav a[aria-current="page"]{color:var(--red)}
   .work h3{font-size:26px}
   .pj-gal{padding:16px}
 }
+
+/* Diagnostic offert (formulaire Tally) */
+.offer-diag{border:2px solid var(--red)}
+.diag-link{margin-top:14px;color:var(--red);font-weight:800;text-decoration:none;font-size:15px}
+.diag-link:hover{text-decoration:underline}
+.cta .ctas-l{justify-content:flex-start;margin:0}
+@media (max-width:520px){.nav-diag{display:none}}
