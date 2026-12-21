@@ -346,13 +346,13 @@ footer a{color:#fff}
 
 /* grands écrans : le contenu s'élargit au lieu de rester resserré au centre */
 @media (min-width:1400px){
-  .wrap{max-width:1320px;padding:0 40px}
+  .wrap{max-width:1320px;padding-inline:40px}
   .narrow{max-width:880px}
   .cmp,.var{max-width:1120px}
   .for-l{max-width:1040px}
 }
 @media (min-width:1700px){
-  .wrap{max-width:min(1560px,86vw);padding:0 48px}
+  .wrap{max-width:min(1560px,86vw);padding-inline:48px}
   .narrow{max-width:980px}
   .cmp,.var{max-width:1280px}
   .for-l{max-width:1180px}
@@ -369,3 +369,25 @@ footer a{color:#fff}
   .intro{font-size:22px}
   .cmp,.var{max-width:1480px}
 }
+
+/* hero grand écran */
+@media (min-width:1400px){
+  .hero-in{padding-block:104px 56px}
+  .hero h1{margin-bottom:40px}
+  .hero .pillars{margin-top:40px}
+  .hero .ctas{margin:40px 0 32px}
+  .hero h1{max-width:21ch;font-size:clamp(76px,5.6vw,112px)}
+  .promise{max-width:900px;padding:24px 48px}
+  .pillars{font-size:22px}
+}
+@media (min-width:2200px){.hero h1{font-size:118px}}
+
+/* « jamais » : grossit en blanc, filet dégradé qui se déploie, reflet */
+.jamais{position:relative;display:inline-block;font-weight:600;margin:0 .3em;transform-origin:50% 70%;transition:transform 1s .7s cubic-bezier(.2,.7,.2,1);
+  background:linear-gradient(100deg,#fff 0 40%,#ffd3cf 50%,#fff 60% 100%) 120% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.jamais svg{display:none}
+.jamais:after{content:"";position:absolute;left:2%;right:2%;bottom:-.14em;height:3px;border-radius:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--red) 20%,#ff9a8c 50%,var(--red) 80%,transparent);transform:scaleX(0);transition:transform 1.1s 1.1s cubic-bezier(.65,0,.35,1)}
+.js .promise.in .jamais{transform:scale(1.14);animation:sheen 1.4s 1.9s ease-in-out both}
+.js .promise.in .jamais:after,html:not(.js) .jamais:after{transform:scaleX(1)}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-20% 0}}

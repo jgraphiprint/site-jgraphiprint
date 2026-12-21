@@ -41,7 +41,7 @@
   <div class="wrap hero-in">
     <h1 class="rv split" aria-label="La gestion graphique et technique de vos étiquettes."><span style="--w:0" aria-hidden="true">La</span> <span style="--w:1" aria-hidden="true">gestion</span> <span style="--w:2" aria-hidden="true">graphique</span> <span style="--w:3" aria-hidden="true">et</span> <span style="--w:4" aria-hidden="true">technique</span> <span style="--w:5" aria-hidden="true">de</span> <span style="--w:6" aria-hidden="true">vos</span> <span style="--w:7" aria-hidden="true">étiquettes.</span></h1>
     <div class="promise rv">
-      <p>Vos étiquettes ne devraient <span class="jamais">jamais<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></span> bloquer votre production.</p>
+      <p>Vos étiquettes ne devraient <span class="jamais">jamais</span> bloquer votre production.</p>
     </div>
     <p class="pillars rv"><span>Conformer</span><i></i><span>Décliner</span><i></i><span>Suivre</span></p>
     <div class="ctas rv">
@@ -287,7 +287,7 @@
   V.querySelector('.var-cap span').classList.add('on');
   if(!calm){
     const hero=document.querySelector('.hero');
-    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');hero.classList.add('lit')});
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));hero.classList.add('lit')});
     hero.addEventListener('pointerleave',()=>hero.classList.remove('lit'));
     const fmt=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,' ');
     const co=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;co.unobserve(e.target);
