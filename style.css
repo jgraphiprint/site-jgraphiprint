@@ -430,3 +430,10 @@ footer a{color:#fff}
 .deep .steps span{color:rgba(255,255,255,.72)}
 @media (max-width:900px){.deep .pillars3{gap:20px}.steps-t{margin-top:64px}}
 @media (max-width:900px){.deep .steps li:before{box-shadow:none}}
+
+/* Diagnostic offert (formulaire Tally) */
+.offer-diag{border:2px solid var(--red)}
+.diag-link{margin-top:14px;color:var(--red);font-weight:800;text-decoration:none;font-size:15px}
+.diag-link:hover{text-decoration:underline}
+.cta .ctas-l{justify-content:flex-start;margin:0}
+@media (max-width:520px){.nav-diag{display:none}}
