@@ -439,3 +439,8 @@ footer a{color:#fff}
 @media (max-width:900px){.deep .pillars3{gap:20px}.steps-t{margin-top:64px}}
 @media (prefers-reduced-motion:reduce){.vb .pil .halo{display:none}}
 @media (max-width:900px){.deep .steps li:before{box-shadow:none}}
+.pil .halo-fine{inset:-1px;border-radius:19px}
+.pil .halo-fine i{opacity:1}
+.js .vb .pillars3.in .pil .halo-fine{animation-name:pilseqf,spin}
+@keyframes pilseqf{0%{opacity:0}8%,28%{opacity:.9}36%,100%{opacity:0}}
+.pil .halo i{background:conic-gradient(from var(--a),transparent 0 45%,rgba(255,255,255,.18) 62%,rgba(255,215,210,.45) 78%,rgba(235,93,96,.95) 90%,rgba(235,93,96,.5) 96%,transparent 100%)}
