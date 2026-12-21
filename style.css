@@ -370,35 +370,28 @@ footer a{color:#fff}
   .cmp,.var{max-width:1480px}
 }
 
-/* hero : repères d'impression (traits de coupe, mires, barre de contrôle) */
-.hero-stage{position:relative}
-.marks{display:none}
-@media (min-width:1100px){
-  .marks{display:block;position:absolute;inset:36px clamp(28px,4vw,90px);pointer-events:none;color:rgba(255,255,255,.42);
-    transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-10px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-  .marks svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.2}
-  .crop{position:absolute;width:48px;height:48px}
-  .c1{top:0;left:0}.c2{top:0;right:0;transform:scaleX(-1)}.c3{bottom:0;left:0;transform:scaleY(-1)}.c4{bottom:0;right:0;transform:scale(-1)}
-  .reg{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px}
-  .r1{left:-10px}.r2{right:-10px}
-  .reg circle:last-of-type{fill:currentColor;fill-opacity:.25}
-  .bar{position:absolute;right:76px;bottom:20px;display:flex;gap:3px;opacity:.75}
-  .bar i{width:14px;height:9px;border-radius:1px}
-  .bar i:nth-child(1){background:#00a0e3}.bar i:nth-child(2){background:#e5007e}.bar i:nth-child(3){background:#ffe600}.bar i:nth-child(4){background:#111}
-  .bar i:nth-child(5){background:rgba(255,255,255,.75)}.bar i:nth-child(6){background:rgba(255,255,255,.45)}.bar i:nth-child(7){background:rgba(255,255,255,.2)}
-  .js .marks path,.js .marks circle{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.4s cubic-bezier(.65,0,.35,1) forwards}
-  .js .marks .crop path{animation-delay:.9s}
-  .js .marks .reg path,.js .marks .reg circle{animation-delay:1.3s}
-  .js .marks .reg{animation:regspin 1.6s 1.3s cubic-bezier(.2,.7,.2,1) both}
-  .js .marks .bar{animation:barin .8s 2s ease both}
-}
-@keyframes regspin{from{transform:rotate(-90deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
-@keyframes barin{from{opacity:0;transform:translateY(6px)}to{opacity:.75;transform:none}}
+/* hero grand écran */
 @media (min-width:1400px){
-  .hero-in{min-height:min(880px,calc(100vh - 124px));justify-content:center;padding-block:120px 110px}
+  .hero-in{padding-block:104px 56px}
+  .hero h1{margin-bottom:40px}
+  .hero .pillars{margin-top:40px}
+  .hero .ctas{margin:40px 0 32px}
   .hero h1{max-width:21ch;font-size:clamp(76px,5.6vw,112px)}
   .promise{max-width:900px;padding:24px 48px}
   .pillars{font-size:22px}
 }
 @media (min-width:2200px){.hero h1{font-size:118px}}
-@media (prefers-reduced-motion:reduce){.marks{transform:none!important}.js .marks *{animation:none!important;stroke-dashoffset:0!important}}
+
+/* « jamais » : effet tampon */
+.jamais{position:relative;display:inline-block;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.03em;
+  color:var(--red);font-size:1.22em;line-height:1;padding:.08em .22em .04em;margin:0 .08em;border:2px solid currentColor;border-radius:6px;transform:rotate(-4deg);vertical-align:-.04em}
+.jamais:after{content:"";position:absolute;inset:-2px;border:2px solid var(--red);border-radius:8px;opacity:0;pointer-events:none}
+.js .promise:not(.in) .jamais{opacity:0}
+.js .promise.in .jamais{animation:stamp .5s .9s cubic-bezier(.3,1.4,.5,1) both}
+.js .promise.in .jamais:after{animation:ring .7s 1.15s ease-out both}
+.js .promise.in{animation:thud .35s 1.12s ease-out}
+.promise:hover .jamais{animation:restamp .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes stamp{0%{opacity:0;transform:scale(3.2) rotate(-14deg)}55%{opacity:1;transform:scale(.9) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+@keyframes restamp{0%{transform:scale(1) rotate(-4deg)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1) rotate(-4deg)}}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6,2.1)}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translateY(3px) scale(.995)}60%{transform:translateY(-1px)}}

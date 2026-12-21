@@ -38,12 +38,10 @@
 
 <section class="hero">
   <div class="spotlight" aria-hidden="true"></div><div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
-  <div class="hero-stage">
-  <div class="marks" aria-hidden="true"><span class="crop c1"><svg viewBox="0 0 48 48"><path d="M0 40H30M40 0V30"/></svg></span><span class="crop c2"><svg viewBox="0 0 48 48"><path d="M0 40H30M40 0V30"/></svg></span><span class="crop c3"><svg viewBox="0 0 48 48"><path d="M0 40H30M40 0V30"/></svg></span><span class="crop c4"><svg viewBox="0 0 48 48"><path d="M0 40H30M40 0V30"/></svg></span><span class="reg r1"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="15"/><circle cx="30" cy="30" r="7"/><path d="M30 2V58M2 30H58"/></svg></span><span class="reg r2"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="15"/><circle cx="30" cy="30" r="7"/><path d="M30 2V58M2 30H58"/></svg></span><span class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="wrap hero-in">
     <h1 class="rv split" aria-label="La gestion graphique et technique de vos étiquettes."><span style="--w:0" aria-hidden="true">La</span> <span style="--w:1" aria-hidden="true">gestion</span> <span style="--w:2" aria-hidden="true">graphique</span> <span style="--w:3" aria-hidden="true">et</span> <span style="--w:4" aria-hidden="true">technique</span> <span style="--w:5" aria-hidden="true">de</span> <span style="--w:6" aria-hidden="true">vos</span> <span style="--w:7" aria-hidden="true">étiquettes.</span></h1>
     <div class="promise rv">
-      <p>Vos étiquettes ne devraient <span class="jamais">jamais<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></span> bloquer votre production.</p>
+      <p>Vos étiquettes ne devraient <span class="jamais">jamais</span> bloquer votre production.</p>
     </div>
     <p class="pillars rv"><span>Conformer</span><i></i><span>Décliner</span><i></i><span>Suivre</span></p>
     <div class="ctas rv">
@@ -51,7 +49,6 @@
       <a class="btn btn-ghost" href="#offres">Voir les offres</a>
     </div>
     <p class="sub rv"><span class="shine">L'expertise d'un ancien imprimeur au service de vos gammes</span></p>
-  </div>
   </div>
   <div class="marquee" aria-hidden="true"><div><span>Vins et spiritueux</span><span>Brasseries et boissons</span><span>Agroalimentaire</span><span>Cosmétiques</span><span>Produits d'entretien</span><span>Flexographie</span><span>Impression numérique</span><span>Vins et spiritueux</span><span>Brasseries et boissons</span><span>Agroalimentaire</span><span>Cosmétiques</span><span>Produits d'entretien</span><span>Flexographie</span><span>Impression numérique</span></div></div>
 </section>
@@ -290,7 +287,7 @@
   V.querySelector('.var-cap span').classList.add('on');
   if(!calm){
     const hero=document.querySelector('.hero');
-    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));hero.classList.add('lit')});
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px');hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));hero.classList.add('lit')});
     hero.addEventListener('pointerleave',()=>hero.classList.remove('lit'));
     const fmt=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,' ');
     const co=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;co.unobserve(e.target);
