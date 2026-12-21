@@ -382,16 +382,12 @@ footer a{color:#fff}
 }
 @media (min-width:2200px){.hero h1{font-size:118px}}
 
-/* « jamais » : effet tampon */
-.jamais{position:relative;display:inline-block;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.03em;
-  color:var(--red);font-size:1.22em;line-height:1;padding:.08em .22em .04em;margin:0 .08em;border:2px solid currentColor;border-radius:6px;transform:rotate(-4deg);vertical-align:-.04em}
-.jamais:after{content:"";position:absolute;inset:-2px;border:2px solid var(--red);border-radius:8px;opacity:0;pointer-events:none}
-.js .promise:not(.in) .jamais{opacity:0}
-.js .promise.in .jamais{animation:stamp .5s .9s cubic-bezier(.3,1.4,.5,1) both}
-.js .promise.in .jamais:after{animation:ring .7s 1.15s ease-out both}
-.js .promise.in{animation:thud .35s 1.12s ease-out}
-.promise:hover .jamais{animation:restamp .45s cubic-bezier(.3,1.4,.5,1)}
-@keyframes stamp{0%{opacity:0;transform:scale(3.2) rotate(-14deg)}55%{opacity:1;transform:scale(.9) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
-@keyframes restamp{0%{transform:scale(1) rotate(-4deg)}40%{transform:scale(1.35) rotate(-8deg)}100%{transform:scale(1) rotate(-4deg)}}
-@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.6,2.1)}}
-@keyframes thud{0%,100%{transform:none}30%{transform:translateY(3px) scale(.995)}60%{transform:translateY(-1px)}}
+/* « jamais » : grossit en blanc, filet dégradé qui se déploie, reflet */
+.jamais{position:relative;display:inline-block;font-weight:600;margin:0 .3em;transform-origin:50% 70%;transition:transform 1s .7s cubic-bezier(.2,.7,.2,1);
+  background:linear-gradient(100deg,#fff 0 40%,#ffd3cf 50%,#fff 60% 100%) 120% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.jamais svg{display:none}
+.jamais:after{content:"";position:absolute;left:2%;right:2%;bottom:-.14em;height:3px;border-radius:3px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--red) 20%,#ff9a8c 50%,var(--red) 80%,transparent);transform:scaleX(0);transition:transform 1.1s 1.1s cubic-bezier(.65,0,.35,1)}
+.js .promise.in .jamais{transform:scale(1.14);animation:sheen 1.4s 1.9s ease-in-out both}
+.js .promise.in .jamais:after,html:not(.js) .jamais:after{transform:scaleX(1)}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-20% 0}}
