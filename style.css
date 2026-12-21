@@ -420,14 +420,6 @@ footer a{color:#fff}
 .deep .pillars3 p{color:rgba(255,255,255,.78)}
 .deep .tag{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-family:'Barlow Condensed',sans-serif;font-size:15px!important;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffb0ae!important}
 .pil:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.09)}
-.pil .halo{inset:-3px;border-radius:21px}
-.va .pil .halo{display:none}
-/* variante B : le halo du hero passe d'un pilier à l'autre */
-.js .vb .pillars3.in .pil .halo{animation:pilseq 9s .6s infinite both,spin 3s .6s linear infinite}
-.js .vb .pillars3.in .pil:nth-child(2) .halo{animation-delay:3.6s,3.6s}
-.js .vb .pillars3.in .pil:nth-child(3) .halo{animation-delay:6.6s,6.6s}
-@keyframes pilseq{0%{opacity:0}8%,28%{opacity:.85}36%,100%{opacity:0}}
-.vb .pil:before{display:none}
 /* méthode sur fond bleu */
 .steps-t{margin:88px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .deep .steps{margin-top:28px}
@@ -437,10 +429,4 @@ footer a{color:#fff}
 .deep .steps b{color:#fff}
 .deep .steps span{color:rgba(255,255,255,.72)}
 @media (max-width:900px){.deep .pillars3{gap:20px}.steps-t{margin-top:64px}}
-@media (prefers-reduced-motion:reduce){.vb .pil .halo{display:none}}
 @media (max-width:900px){.deep .steps li:before{box-shadow:none}}
-.pil .halo-fine{inset:-1px;border-radius:19px}
-.pil .halo-fine i{opacity:1}
-.js .vb .pillars3.in .pil .halo-fine{animation-name:pilseqf,spin}
-@keyframes pilseqf{0%{opacity:0}8%,28%{opacity:.9}36%,100%{opacity:0}}
-.pil .halo i{background:conic-gradient(from var(--a),transparent 0 45%,rgba(255,255,255,.18) 62%,rgba(255,215,210,.45) 78%,rgba(235,93,96,.95) 90%,rgba(235,93,96,.5) 96%,transparent 100%)}
