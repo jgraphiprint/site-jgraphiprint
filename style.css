@@ -456,3 +456,41 @@ footer a{color:#fff}
 .partner-cta{margin-top:36px;text-align:center}
 @media (max-width:900px){.partner{padding:36px 24px 32px}.partner-head{grid-template-columns:minmax(0,1fr);gap:24px}.partner-p{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}.partner-lead{font-size:25px}.partner .pp{font-size:50px}.partner-g{gap:18px}}
 @media (max-width:640px){.partner .btn{display:block;text-align:center}}
+
+/* Cas client : curseur, plan de soutien, couches, bouteilles */
+.cmp-tag i{font-style:normal}
+.blanc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;margin-top:88px}
+.blanc h3{font-size:clamp(26px,2.6vw,34px);font-weight:900;margin-bottom:.5em}
+.blanc-t p:not(.eyebrow){color:var(--mute)}
+.blanc-v{margin:0}
+.blanc-i,.blanc-i i{-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.blanc-i{--m:url(assets/couche-forme.webp);aspect-ratio:1400/728;background:linear-gradient(115deg,#8f96a8,#e9ecf3 22%,#9aa1b3 40%,#f4f5f9 55%,#8f96a8 72%,#dfe3ec)}
+.blanc-i i{--m:url(assets/couche-blanc.webp);display:block;height:100%;background:#e5afd1}
+.blanc-v figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:16px;font-size:14px;color:var(--mute)}
+.blanc-v figcaption span:before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;background:#e5afd1}
+.blanc-v .k-m:before{background:linear-gradient(135deg,#8f96a8,#eef0f5 55%,#9aa1b3)}
+.layers{margin-top:56px;background:var(--paper);border-radius:22px;padding:36px 32px 28px;text-align:center}
+.layers h3{font-size:24px;margin-bottom:20px}
+.layers canvas{display:block;width:100%;max-width:1000px;height:640px;margin:0 auto}
+.layers-k{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0;margin:22px 0 18px}
+.layers-k li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--blue);opacity:.4;transition:opacity .4s}
+.layers-k li:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--k)}
+.layers-k li.on{opacity:1}
+.layers-k .k-line:before{background:none;border:2px solid var(--k)}
+.layers .small{margin:0 0 6px}
+.layers-r{border:0;background:none;font:600 15px Barlow,sans-serif;color:var(--blue);cursor:pointer;padding:10px 16px;border-radius:30px}
+.layers-r:hover{color:var(--red)}
+.layers-r:focus-visible{outline:2px solid var(--blue)}
+.decl{gap:clamp(12px,6vw,96px)}
+.decl figure{margin:0;text-align:center;flex:0 1 200px}
+.decl img{height:440px;margin:0 auto 18px}
+.decl figcaption b{display:block;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:900;font-size:24px;line-height:1.1;color:var(--blue)}
+.decl figcaption b:after{content:"";display:block;width:36px;height:3px;border-radius:3px;background:var(--c);margin:8px auto 0}
+@media (max-width:900px){.blanc{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:64px}.decl img{height:320px}}
+@media (max-width:640px){
+  .cmp-tag i{display:none}
+  .layers{padding:28px 14px 20px}
+  .layers canvas{height:440px}
+  .decl img{height:270px}
+  .decl figcaption b{font-size:20px}
+}
