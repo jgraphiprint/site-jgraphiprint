@@ -494,3 +494,24 @@ footer a{color:#fff}
   .decl img{height:270px}
   .decl figcaption b{font-size:20px}
 }
+
+/* bandeau défilant continu : deux groupes identiques, sans à-coup */
+.marquee>div{display:flex;width:max-content;gap:0;animation:scroll 60s linear infinite}
+.marquee p{display:flex;gap:56px;margin:0;padding-right:56px;flex:none}
+
+/* mention diagnostic sous les boutons du hero */
+.diag-note{margin:-8px 0 22px;font-size:14px;color:rgba(255,255,255,.75)}
+
+/* Pour qui : mis en avant */
+.for{margin-top:96px;text-align:center}
+.for .eyebrow{margin-bottom:10px}
+.for-h{margin:0 auto 40px;max-width:none;font-size:clamp(26px,3vw,38px)}
+.for-l{list-style:none;padding:0;margin:0 auto;max-width:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:left}
+.for-l li{position:relative;display:flex;flex-direction:column;gap:0;align-items:flex-start;background:#fff;border-radius:18px;padding:30px 26px 28px;box-shadow:0 10px 30px rgba(42,43,97,.08);border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.for-l li:before{content:"";position:absolute;left:26px;top:-1px;width:48px;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+.for-l li:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(42,43,97,.14)}
+.for-l .fn{position:absolute;top:18px;right:22px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:46px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(42,43,97,.22)}
+.for-l svg{width:40px;height:40px;margin:0 0 20px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.for-l p{margin:0;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:20px;line-height:1.3;color:var(--blue)}
+@media (max-width:1100px){.for-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.for-l{grid-template-columns:minmax(0,1fr)}.for-l p{font-size:19px}}
