@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowSemiCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -147,26 +147,48 @@
 <section id="exemple">
   <div class="wrap">
     <h2 class="rv">Cas client : une brasserie veut <span class="red">décliner</span> sa bière.</h2>
-    <p class="rv intro">L'étiquette de sa Blanche, sur papier métallisé, est refusée par l'imprimeur. Et deux nouvelles recettes doivent sortir.</p>
+    <p class="rv intro">Un brasseur a une première référence, sa Blanche, imprimée sur papier métallisé. Le fichier qu'il a envoyé est jugé non conforme et refusé par l'imprimeur. Et il veut sortir deux nouvelles recettes.</p>
 
     <div class="rv cmp" id="cmp" style="--p:50%">
-      <img src="assets/conforme.webp" alt="Étiquette Hop &amp; Grain Blanche, fichier conforme" width="1600" height="811">
-      <img class="cmp-before" src="assets/non-conforme.webp" alt="Étiquette Hop &amp; Grain Blanche, fichier non conforme" width="1600" height="811">
+      <img src="assets/conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier conforme" width="1600" height="811">
+      <img class="cmp-before" src="assets/non-conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier non conforme" width="1600" height="811">
       <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
-      <span class="cmp-tag l">Non conforme</span><span class="cmp-tag r">Conforme</span>
+      <span class="cmp-tag l"><i>Hop &amp; Grain </i>non conforme</span><span class="cmp-tag r"><i>Hop &amp; Grain </i>conforme</span>
       <input type="range" min="0" max="100" value="50" aria-label="Comparer le fichier non conforme et le fichier conforme">
     </div>
-    <p class="small center">Faites glisser le curseur pour comparer les deux fichiers.</p>
+    <p class="small center">Faites glisser le curseur pour comparer les deux fichiers. Les filets bleus du fichier conforme sont des repères de marge : ils ne s'impriment pas.</p>
 
     <h3 class="sub-h">Ce que l'imprimeur a refusé</h3>
     <p class="small center">Cliquez sur un point pour voir le défaut en détail.</p>
     <div class="spot rv">
-      <div class="spot-img"><img src="assets/non-conforme.webp" alt="Étiquette non conforme avec les défauts repérés" width="1600" height="811" loading="lazy"><button class="pin" style="left:1.5%;top:62%" data-i="0" aria-label="Absence de marge">1</button><button class="pin" style="left:17%;top:30%" data-i="1" aria-label="Texte non vectorisé">2</button><button class="pin" style="left:14%;top:73%" data-i="2" aria-label="Pictos non vectoriels">3</button><button class="pin" style="left:52%;top:22%" data-i="3" aria-label="Logo non vectoriel">4</button><button class="pin" style="left:96%;top:30%" data-i="4" aria-label="Code-barres pixelisé">5</button><button class="pin" style="left:74%;top:46%" data-i="5" aria-label="Mode colorimétrique">6</button><button class="pin" style="left:62%;top:93%" data-i="6" aria-label="Mauvaises dimensions">7</button></div>
+      <div class="spot-img"><img src="assets/non-conforme.webp?v=2" alt="Étiquette non conforme avec les défauts repérés" width="1600" height="811" loading="lazy"><button class="pin" style="left:97%;top:39%" data-i="0" aria-label="Gencod pixelisé">1</button><button class="pin" style="left:50%;top:30%" data-i="1" aria-label="Logo pixelisé">2</button><button class="pin" style="left:80%;top:93%" data-i="2" aria-label="Mauvaises dimensions">3</button><button class="pin" style="left:23%;top:67%" data-i="3" aria-label="Noir mal paramétré">4</button><button class="pin" style="left:74%;top:55%" data-i="4" aria-label="Mode colorimétrique RVB">5</button><button class="pin" style="left:11%;top:45%" data-i="5" aria-label="Texte trop fin">6</button></div>
       <div class="spot-panel">
-        <div class="spot-zoom"><img id="zimg" src="assets/z-marge.webp" alt="" loading="lazy"></div>
+        <div class="spot-zoom"><img id="zimg" src="assets/z-codebarre.webp?v=2" alt="" loading="lazy"></div>
         <h4 id="zt"></h4><p id="zd"></p>
-        <ol class="spot-list"><li data-i="0"><button><b>1</b>Absence de marge</button></li><li data-i="1"><button><b>2</b>Texte non vectorisé</button></li><li data-i="2"><button><b>3</b>Pictos non vectoriels</button></li><li data-i="3"><button><b>4</b>Logo non vectoriel</button></li><li data-i="4"><button><b>5</b>Code-barres pixelisé</button></li><li data-i="5"><button><b>6</b>Mode colorimétrique</button></li><li data-i="6"><button><b>7</b>Mauvaises dimensions</button></li></ol>
+        <ol class="spot-list"><li data-i="0"><button><b>1</b>Gencod pixelisé</button></li><li data-i="1"><button><b>2</b>Logo pixelisé</button></li><li data-i="2"><button><b>3</b>Mauvaises dimensions</button></li><li data-i="3"><button><b>4</b>Noir mal paramétré</button></li><li data-i="4"><button><b>5</b>Mode colorimétrique RVB</button></li><li data-i="5"><button><b>6</b>Texte trop fin</button></li></ol>
       </div>
+    </div>
+
+    <div class="blanc rv">
+      <div class="blanc-t">
+        <p class="eyebrow">Ce qui manquait au fichier</p>
+        <h3>Le plan de soutien, créé de zéro.</h3>
+        <p>Le fichier reçu ne contenait aucun blanc de soutien. Or les encres sont transparentes : sur un papier métallisé, sans blanc dessous, le métal ressort partout et les couleurs s'assombrissent.</p>
+        <p>J'ai donc créé ce plan, avec des réserves sur le logo, le filet et le cœur des fleurs. À ces endroits, le métal reste visible et brille.</p>
+      </div>
+      <figure class="blanc-v">
+        <div class="blanc-i" role="img" aria-label="Plan de blanc de soutien : en rose les zones de blanc, en argent les réserves"><i></i></div>
+        <figcaption><span class="k-b">Blanc de soutien</span><span class="k-m">Réserve, métal visible</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="layers rv" id="layers">
+      <h3>L'étiquette, couche par couche</h3>
+      <canvas role="img" aria-label="Animation : le cyan, le magenta, le jaune, le noir, le blanc de soutien et le vernis s'assemblent pour former l'étiquette finale"></canvas>
+      <ol class="layers-k" aria-hidden="true">
+        <li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#e5afd1">Blanc de soutien</li><li style="--k:#c3cbe6">Vernis</li>
+      </ol>
+      <button type="button" class="layers-r">↻ Rejouer</button>
     </div>
 
     <h3 class="sub-h">Puis la gamme, déclinée</h3>
@@ -177,15 +199,16 @@
         <button role="tab" aria-selected="false" data-v="2" style="--c:#7cc242">IPA</button>
       </div>
       <div class="var-stage">
-        <img class="on" src="assets/conforme.webp" alt="Étiquette Blanche" width="1600" height="811" loading="lazy">
+        <img class="on" src="assets/conforme.webp?v=2" alt="Étiquette Blanche" width="1600" height="811" loading="lazy">
         <img src="assets/etq-fruitee.webp" alt="Étiquette Fruitée" width="1400" height="710" loading="lazy">
         <img src="assets/etq-ipa.webp" alt="Étiquette IPA" width="1400" height="710" loading="lazy">
       </div>
       <p class="var-cap"><span>Fichier d'origine, remis en conformité</span><span>Déclinaison : même gabarit, nouvelle couleur et nouveaux textes</span><span>Déclinaison : même gabarit, nouvelle couleur et nouveaux textes</span></p>
     </div>
     <div class="decl rv">
-      <img src="assets/mock-fruitee.webp" alt="Bouteille Hop &amp; Grain Fruitée" width="257" height="1000" loading="lazy">
-      <img src="assets/mock-ipa.webp" alt="Bouteille Hop &amp; Grain IPA" width="260" height="1000" loading="lazy">
+      <figure style="--c:#3aa7e8"><img src="assets/mock-blanche.webp?v=2" alt="Bouteille Hop &amp; Grain Blanche" width="278" height="1100" loading="lazy"><figcaption><b>Blanche</b></figcaption></figure>
+      <figure style="--c:#e8467c"><img src="assets/mock-fruitee.webp?v=2" alt="Bouteille Hop &amp; Grain Fruitée" width="279" height="1100" loading="lazy"><figcaption><b>Fruitée</b></figcaption></figure>
+      <figure style="--c:#7cc242"><img src="assets/mock-ipa.webp?v=2" alt="Bouteille Hop &amp; Grain IPA" width="276" height="1100" loading="lazy"><figcaption><b>IPA</b></figcaption></figure>
     </div>
 
     <div class="rv bill">
@@ -277,9 +300,9 @@
   },{threshold:.6});
   so.observe(c);
   r.addEventListener('pointerdown',()=>{swept=true});
-  const Z=[["marge","Absence de marge","Aucun fond perdu ni marge de sécurité : la découpe risque de mordre sur le visuel."],["texte","Texte non vectorisé","Les polices ne sont pas vectorisées : risque de substitution de police chez l'imprimeur."],["picto","Pictos non vectoriels","Les pictogrammes sont en basse définition : ils sortent flous à l'impression."],["logo","Logo non vectoriel","Le logo est une image pixelisée, pas un tracé vectoriel."],["codebarre","Code-barres pixelisé","Un code-barres flou peut devenir illisible en caisse."],["couleurs","Mode colorimétrique","Le fichier est en RVB au lieu de CMJN : les couleurs changent à l'impression."],["dimensions","Mauvaises dimensions","Le format ne correspond pas au cahier des charges de l'imprimeur."]];
+  const Z=[["codebarre","Gencod pixelisé","Le code-barres est une image basse définition : les barres sont irrégulières et il peut devenir illisible en caisse."],["logo","Logo pixelisé","Le logo est une image, pas un tracé vectoriel : ses contours sortent en escalier à l'impression."],["dimensions","Mauvaises dimensions","Le document mesure 173,2 × 88,3 mm : ce n'est pas le format demandé par l'imprimeur."],["noir","Noir mal paramétré","Le noir est composé des quatre encres (C 69, M 60, J 71, N 78), soit 278 % d'encrage. Trop chargé, il bouche les textes en réserve."],["couleurs","Mode colorimétrique RVB","Le fichier est en RVB au lieu de CMJN : les couleurs changent à l'impression."],["texte","Texte trop fin","Les déliés blancs sur fond noir sont trop fins : l'encre les rebouche et le texte devient illisible."]];
   const sp=document.querySelector('.spot');
-  const pick=i=>{const z=Z[i];document.getElementById('zimg').src='assets/z-'+z[0]+'.webp';
+  const pick=i=>{const z=Z[i];document.getElementById('zimg').src='assets/z-'+z[0]+'.webp?v=2';
     document.getElementById('zt').textContent=(+i+1)+'. '+z[1];document.getElementById('zd').textContent=z[2];
     sp.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('act',e.dataset.i==i))};
   sp.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(t.dataset.i)});
@@ -314,5 +337,6 @@
   addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
 </script>
+<script src="couches.js?v=1" defer></script>
 </body>
 </html>
