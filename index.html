@@ -184,10 +184,11 @@
 
     <div class="layers rv" id="layers">
       <h3>L'étiquette, couche par couche</h3>
-      <canvas role="img" aria-label="Animation : le cyan, le magenta, le jaune, le noir, le blanc de soutien et le vernis s'assemblent pour former l'étiquette finale"></canvas>
+      <canvas role="img" aria-label="Animation : le blanc de soutien, le cyan, le magenta, le jaune, le noir, le vernis et le tracé de découpe s'empilent sur le papier métallisé, puis l'étiquette est découpée"></canvas>
       <ol class="layers-k" aria-hidden="true">
-        <li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#e5afd1">Blanc de soutien</li><li style="--k:#c3cbe6">Vernis</li>
+        <li style="--k:#e5afd1">Blanc de soutien</li><li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#c3cbe6">Vernis</li><li class="k-line" style="--k:#009fe3">Découpe et marge</li>
       </ol>
+      <p class="small">Séparations réelles du fichier d'impression. Filet continu : la découpe. Filet discontinu : la marge de sécurité.</p>
       <button type="button" class="layers-r">↻ Rejouer</button>
     </div>
 
@@ -337,6 +338,6 @@
   addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
 </script>
-<script src="couches.js?v=1" defer></script>
+<script src="couches.js?v=2" defer></script>
 </body>
 </html>
