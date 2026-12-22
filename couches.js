@@ -5,7 +5,7 @@
   const box=document.getElementById('layers'), cv=box.querySelector('canvas'), g=cv.getContext('2d');
   const keys=[...box.querySelectorAll('.layers-k li')], replay=box.querySelector('.layers-r');
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PW=1400, PH=728, TOP=7, END=12;
+  const PW=1400, PH=728, TOP=7, END=12, SPEED=2; // END et T en secondes, avant accélération
   const T={white:.5, plates:[1.3,2,2.7,3.4], varnish:4.3, die:5.2, merge:6.8, cut:9.1, sheen:10.2};
   const clamp=v=>Math.min(1,Math.max(0,v)), mix=(a,b,k)=>a+(b-a)*k;
   const out=k=>1-(1-k)**3, inOut=k=>k<.5?4*k**3:1-(-2*k+2)**3/2;
@@ -113,7 +113,7 @@
   };
 
   const play=()=>{cancelAnimationFrame(raf);pointer=null;let last=0;time=0;
-    const step=n=>{if(last)time+=Math.min(.05,(n-last)/1000);last=n;draw(time);if(time<END)raf=requestAnimationFrame(step)};
+    const step=n=>{if(last)time+=SPEED*Math.min(.05,(n-last)/1000);last=n;draw(time);if(time<END)raf=requestAnimationFrame(step)};
     raf=requestAnimationFrame(step)};
   const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;
     const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*d);cv.height=Math.round(H*d);draw(time)};
