@@ -1,4 +1,4 @@
-// Animation « L'étiquette, couche par couche » (cas client).
+// Animation « L'étiquette, couche par couche » (cas type).
 // Les plaques viennent des séparations réelles du PDF d'impression (C, M, J, N, ton direct « White », tracé de découpe).
 // Elles sont en niveaux de gris, teintées ici puis superposées en mode produit.
 {
