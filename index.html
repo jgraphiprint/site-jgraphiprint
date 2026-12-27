@@ -11,13 +11,17 @@
 <meta property="og:description" content="Conformer · Décliner · Suivre. Des fichiers d'étiquettes conformes au cahier des charges de votre imprimeur.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.jgraphiprint.fr/">
-<meta property="og:image" content="https://www.jgraphiprint.fr/assets/conforme.webp">
+<meta property="og:image" content="https://www.jgraphiprint.fr/assets/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="J GraphiPrint : vos étiquettes ne devraient jamais bloquer votre production.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowSemiCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -26,11 +30,14 @@
   <div class="wrap top-in">
     <a href="#" class="logo"><img src="assets/logo.svg" alt="J GraphiPrint" width="2834" height="1134"></a>
     <nav>
+      <div class="menu" id="menu">
       <a href="#offres">Offres</a>
       <a href="#exemple">Cas client</a>
       <a href="#qui">À propos</a>
       <a class="btn btn-sm btn-ghost nav-diag" href="https://tally.so/r/xVQkad" target="_blank" rel="noopener" data-tally-open="xVQkad" data-tally-layout="modal" data-tally-width="640" data-tally-overlay="1" data-tally-auto-close="0">Diagnostic offert</a>
-      <a class="btn btn-sm" href="http://rdv.jgraphiprint.fr">Prendre rendez-vous</a>
+      </div>
+      <a class="btn btn-sm" href="/rdv/">Prendre rendez-vous</a>
+      <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     </nav>
   </div>
 </header>
@@ -47,7 +54,7 @@
     </div>
     <p class="pillars rv"><span>Conformer</span><i></i><span>Décliner</span><i></i><span>Suivre</span></p>
     <div class="ctas rv">
-      <a class="btn" href="http://rdv.jgraphiprint.fr">Réserver un échange de 30 min</a>
+      <a class="btn" href="/rdv/">Réserver un échange de 30 min</a>
       <a class="btn btn-ghost" href="https://tally.so/r/xVQkad" target="_blank" rel="noopener" data-tally-open="xVQkad" data-tally-layout="modal" data-tally-width="640" data-tally-overlay="1" data-tally-auto-close="0">Diagnostic offert de vos fichiers</a>
     </div>
     <p class="diag-note rv">Jusqu'à 3 fichiers · retour sous 24 à 48 h ouvrées</p>
@@ -97,7 +104,7 @@
     <h2 class="rv">Des fichiers <span class="red">prêts</span> à imprimer.</h2>
     <div class="rv grid3 pillars3">
       <div class="pil"><span class="num">01</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6h16l8 8v28H13z"/><path d="M29 6v8h8"/><path d="m19 28 4 4 8-9"/></svg><h3>Conformer</h3><p>Je contrôle et corrige vos fichiers selon le procédé et le cahier des charges de votre imprimeur.</p><p class="tag">Conformes au cahier des charges</p></div>
-      <div class="pil"><span class="num">02</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 15 24 24 6 15z"/><path d="m6 24 18 9 18-9"/><path d="m6 33 18 9 18-9"/></svg><h3>Décliner</h3><p>Je décline vos gammes à partir d'un visuel maître, ou j'en crée de nouvelles.</p><p class="tag">Des lancements tenus</p></div>
+      <div class="pil"><span class="num">02</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 15 24 24 6 15z"/><path d="m6 24 18 9 18-9"/><path d="m6 33 18 9 18-9"/></svg><h3>Décliner</h3><p>Je décline vos gammes à partir d'un visuel maître, ou j'en crée de nouvelles.</p><p class="tag">Une gamme cohérente</p></div>
       <div class="pil"><span class="num">03</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 20a15 15 0 0 0-27-6"/><path d="M10 6v8h8"/><path d="M10 28a15 15 0 0 0 27 6"/><path d="M38 42v-8h-8"/></svg><h3>Suivre</h3><p>Je tiens vos fichiers à jour et je traite les retours techniques du BAT.</p><p class="tag">Le bon fichier, toujours</p></div>
     </div>
     <p class="steps-t rv">La méthode</p>
@@ -140,7 +147,7 @@
         <div class="pil"><span class="num">02</span><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 15 24 24 6 15z"/><path d="m6 24 18 9 18-9"/><path d="m6 33 18 9 18-9"/></svg><h3>Volume inclus</h3><p>Mises à jour, mises en conformité et déclinaisons, chaque mois.</p></div>
         <div class="pil"><span class="num">03</span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M9 42c1.5-8 7.5-12 15-12s13.5 4 15 12"/></svg><h3>Un interlocuteur dédié</h3><p>Qui connaît votre gamme et le cahier des charges de chacun de vos imprimeurs.</p></div>
       </div>
-      <div class="partner-cta"><a class="btn" href="http://rdv.jgraphiprint.fr">En parler lors d'un échange de 30 min</a></div>
+      <div class="partner-cta"><a class="btn" href="/rdv/">En parler lors d'un échange de 30 min</a></div>
     </div>
     <p class="small">Tarifs nets. TVA non applicable, art. 293 B du CGI.</p>
   </div>
@@ -262,7 +269,7 @@
     <div>
       <h2 class="rv">On en parle ?</h2>
       <p>Un échange de 30 minutes pour faire le point sur vos références. Ou déposez directement jusqu'à 3 fichiers : je vous renvoie un diagnostic offert sous 24 à 48 h ouvrées.</p>
-      <div class="ctas ctas-l"><a class="btn" href="http://rdv.jgraphiprint.fr">Réserver un échange</a><a class="btn btn-ghost" href="https://tally.so/r/xVQkad" target="_blank" rel="noopener" data-tally-open="xVQkad" data-tally-layout="modal" data-tally-width="640" data-tally-overlay="1" data-tally-auto-close="0">Déposer mes fichiers</a></div>
+      <div class="ctas ctas-l"><a class="btn" href="/rdv/">Réserver un échange</a><a class="btn btn-ghost" href="https://tally.so/r/xVQkad" target="_blank" rel="noopener" data-tally-open="xVQkad" data-tally-layout="modal" data-tally-width="640" data-tally-overlay="1" data-tally-auto-close="0">Déposer mes fichiers</a></div>
     </div>
     <div class="contact">
       <p><b>Jonathan Etienne</b></p>
@@ -337,6 +344,10 @@
   const pr=document.querySelector('.progress');
   addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true});
   const top=document.querySelector('.top');
+  const bg=top.querySelector('.burger'), menu=o=>{top.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+  bg.addEventListener('click',()=>menu(!top.classList.contains('open')));
+  document.addEventListener('click',e=>{if(!top.contains(e.target)||e.target.closest('.menu a'))menu(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&top.classList.contains('open')){menu(false);bg.focus()}});
   addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
 </script>
