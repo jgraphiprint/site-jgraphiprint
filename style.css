@@ -455,7 +455,7 @@ footer a{color:#fff}
 @media (max-width:900px){.partner{padding:36px 24px 32px}.partner-head{grid-template-columns:minmax(0,1fr);gap:24px}.partner-p{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}.partner-lead{font-size:25px}.partner .pp{font-size:50px}.partner-g{gap:18px}}
 @media (max-width:640px){.partner .btn{display:block;text-align:center}}
 
-/* Cas client : curseur, plan de soutien, couches, bouteilles */
+/* Cas type : curseur, plan de soutien, couches, bouteilles */
 .cmp-tag i{font-style:normal}
 .blanc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;margin-top:88px}
 .blanc h3{font-size:clamp(26px,2.6vw,34px);font-weight:900;margin-bottom:.5em}
