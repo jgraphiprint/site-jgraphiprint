@@ -539,3 +539,30 @@ footer a{color:#fff}
 }
 .top .btn{white-space:nowrap}
 @media (max-width:350px){nav{gap:4px}.top-in>nav>.btn{padding:8px 10px;font-size:12px}}
+
+/* sélecteur de cas types : cartes avec vignette, volontairement distinctes des onglets ronds de la gamme */
+.cases{margin-bottom:72px}
+.cases-t{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.cases-l{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
+.cases-l button{font:inherit;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.cases-l button:hover{border-color:var(--peri)}
+.cases-l button:focus-visible,.case-next:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cases-l button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cases-v{display:grid;place-items:center;height:104px;border-radius:10px;background:var(--paper);margin-bottom:14px;overflow:hidden}
+.cases-v img{max-height:84px;max-width:88%;width:auto}
+.cases-l b{display:block;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:900;font-size:22px;line-height:1.1;color:var(--blue)}
+.cases-l [aria-selected=true] b{color:#fff}
+.cases-l small{font-size:15px;color:var(--mute)}
+.cases-l [aria-selected=true] small{color:rgba(255,255,255,.78)}
+.case.enter{animation:case-in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes case-in{from{opacity:0;transform:translateY(14px)}}
+.case-next{display:block;margin:56px auto 0;font:600 17px Barlow,sans-serif;color:var(--blue);background:#fff;border:2px solid var(--blue);border-radius:40px;padding:13px 28px;cursor:pointer;transition:background .2s,color .2s}
+.case-next:hover{background:var(--blue);color:#fff}
+@media (max-width:900px){
+  .cases{margin-bottom:52px}
+  .cases-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cases-l button{padding:10px;border-radius:14px}
+  .cases-v{height:76px;margin-bottom:10px}
+  .cases-v img{max-height:60px}
+  .cases-l b{font-size:19px}
+}
