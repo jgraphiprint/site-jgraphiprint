@@ -751,12 +751,15 @@ footer a{color:#fff}
 .gal-l li:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:128px;background:radial-gradient(300px 60px at 72% 46%,rgba(255,255,255,.2),transparent),linear-gradient(rgba(8,5,22,0),rgba(8,5,22,.6))}
 .gal-l img{width:calc(var(--w)*1.4);height:auto;align-self:end;margin-bottom:calc(72px - var(--w)*.25);filter:none}
 .gal-t img{width:calc(var(--w)*.21);height:auto;max-width:none;align-self:end;margin-bottom:-4px}
-.gal-t button{overflow:hidden}
+.gal-t{grid-template-columns:repeat(11,minmax(0,1fr));gap:10px}
+.gal-t button{overflow:hidden;padding-inline:0}
 @media (max-width:900px){
   .gal-l li{height:auto;padding:24px 24px 30px;grid-template-rows:430px 1fr;background:linear-gradient(rgba(12,8,30,.3),rgba(12,8,30,.4) 40%,rgba(12,8,30,.94) 72%),var(--bg) center/cover}
   .gal-l li:before{background:radial-gradient(230px 230px at 50% 230px,color-mix(in srgb,var(--gl) 75%,transparent),transparent)}
   .gal-l li:after{top:392px;bottom:auto;height:60px;background:radial-gradient(150px 28px at 50% 50%,rgba(255,255,255,.18),transparent)}
   .gal-l img{width:calc(var(--w)*1.06);align-self:end;margin-bottom:0}
+  .gal-t{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .gal-t button{flex:0 0 calc(25% - 6px)}
   .gal-t img{width:calc(var(--w)*.165)}
 }
 .step .crea-e>img{margin-top:0}
