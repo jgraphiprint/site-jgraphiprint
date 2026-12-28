@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowSemiCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -155,10 +155,13 @@
 
 <section id="exemple">
   <div class="wrap">
+    <!-- Sélecteur de cas : construit par cas.js à partir des blocs .case, affiché dès qu'il y en a deux -->
+    <div class="cases" hidden></div>
+    <div class="case" id="cas-brasserie" data-nom="Brasserie" data-sujet="Hop &amp; Grain" data-img="assets/conforme.webp?v=2">
     <h2 class="rv">Cas type : une brasserie veut <span class="red">décliner</span> sa bière.</h2>
     <p class="rv intro">Prenons une brasserie avec une première référence, une blanche, imprimée sur papier métallisé. Son fichier n'est pas conforme : l'imprimeur le refuse. Deux nouvelles recettes doivent aussi sortir.</p>
 
-    <div class="rv cmp" id="cmp" style="--p:50%">
+    <div class="rv cmp" style="--p:50%">
       <img src="assets/conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier conforme" width="1600" height="811">
       <img class="cmp-before" src="assets/non-conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier non conforme" width="1600" height="811">
       <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
@@ -172,10 +175,10 @@
     <div class="spot rv">
       <div class="spot-img"><img src="assets/non-conforme.webp?v=2" alt="Étiquette non conforme avec les défauts repérés" width="1600" height="811" loading="lazy"><button class="pin" style="left:97%;top:39%" data-i="0" aria-label="Gencod pixelisé">1</button><button class="pin" style="left:50%;top:30%" data-i="1" aria-label="Logo pixelisé">2</button><button class="pin" style="left:80%;top:93%" data-i="2" aria-label="Mauvaises dimensions">3</button><button class="pin" style="left:23%;top:67%" data-i="3" aria-label="Noir mal paramétré">4</button><button class="pin" style="left:74%;top:55%" data-i="4" aria-label="Mode colorimétrique RVB">5</button><button class="pin" style="left:11%;top:45%" data-i="5" aria-label="Texte trop fin">6</button></div>
       <div class="spot-panel">
-        <div class="spot-zoom"><img id="zimg" src="assets/z-codebarre.webp?v=2" alt="" loading="lazy"></div>
-        <h4 id="zt"></h4><p id="zd"></p>
-        <ol class="spot-list"><li data-i="0"><button><b>1</b>Gencod pixelisé</button></li><li data-i="1"><button><b>2</b>Logo pixelisé</button></li><li data-i="2"><button><b>3</b>Mauvaises dimensions</button></li><li data-i="3"><button><b>4</b>Noir mal paramétré</button></li><li data-i="4"><button><b>5</b>Mode colorimétrique RVB</button></li><li data-i="5"><button><b>6</b>Texte trop fin</button></li></ol>
+        <div class="spot-zoom"><img src="assets/z-codebarre.webp?v=2" alt="" loading="lazy"></div>
+        <h4></h4><p></p>
       </div>
+      <ol class="spot-list"><li data-i="0"><button><b>1</b>Gencod pixelisé</button></li><li data-i="1"><button><b>2</b>Logo pixelisé</button></li><li data-i="2"><button><b>3</b>Mauvaises dimensions</button></li><li data-i="3"><button><b>4</b>Noir mal paramétré</button></li><li data-i="4"><button><b>5</b>Mode colorimétrique RVB</button></li><li data-i="5"><button><b>6</b>Texte trop fin</button></li></ol>
     </div>
 
     <div class="blanc rv">
@@ -191,7 +194,7 @@
       </figure>
     </div>
 
-    <div class="layers rv" id="layers">
+    <div class="layers rv" data-couches="biere">
       <h3>L'étiquette, couche par couche</h3>
       <canvas role="img" aria-label="Animation : le blanc de soutien, le cyan, le magenta, le jaune, le noir, le vernis et le tracé de découpe s'empilent sur le papier métallisé, puis l'étiquette est découpée"></canvas>
       <ol class="layers-k" aria-hidden="true">
@@ -228,6 +231,80 @@
       <div class="tot"><span>Total</span><b>210 €</b></div>
     </div>
     <p class="small center">Aux tarifs de l'offre Essentiel, pour 3 fichiers prêts à partir en production. Une nouvelle bière chaque mois ? La formule Partenaire suit la gamme dans la durée.</p>
+    </div>
+    <div class="case" id="cas-vin" data-nom="Domaine viticole" data-sujet="Pinot Noir" data-img="assets/pinot/conforme.webp?v=2">
+    <h2 class="rv">Cas type : un domaine viticole veut une étiquette avec <span class="red">dorure</span>.</h2>
+    <p class="rv intro">Prenons un domaine viticole alsacien qui prépare son Pinot Noir : une étiquette avec dorure et sa contre-étiquette. Le visuel est prêt, mais le fichier n'est pas conforme : l'imprimeur le refuse.</p>
+
+    <div class="rv cmp" style="--p:50%">
+      <img src="assets/pinot/conforme.webp?v=2" alt="Étiquette et contre-étiquette Pinot Noir, fichier conforme" width="1600" height="745">
+      <img class="cmp-before" src="assets/pinot/non-conforme.webp" alt="Étiquette et contre-étiquette Pinot Noir, fichier non conforme" width="1600" height="745">
+      <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
+      <span class="cmp-tag l"><i>Pinot Noir </i>non conforme</span><span class="cmp-tag r"><i>Pinot Noir </i>conforme</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer le fichier non conforme et le fichier conforme">
+    </div>
+    <p class="small center">Faites glisser le curseur pour comparer les deux fichiers. Filet bleu continu : la découpe. Filet discontinu : la marge de sécurité. Ils ne s'impriment pas.</p>
+
+    <h3 class="sub-h">Ce qui bloque chez l'imprimeur</h3>
+    <p class="small center">Cliquez sur un point pour voir le défaut en détail.</p>
+    <div class="spot rv">
+      <div class="spot-img"><img src="assets/pinot/non-conforme.webp" alt="Étiquette et contre-étiquette non conformes avec les défauts repérés" width="1600" height="745" loading="lazy"><button class="pin" style="left:43%;top:78.5%" data-i="0" aria-label="Dorure trop fine">1</button><button class="pin" style="left:16.5%;top:78.5%" data-i="1" aria-label="Dorure en quadrichromie">2</button><button class="pin" style="left:6%;top:12%" data-i="2" aria-label="Absence de calques">3</button><button class="pin" style="left:88%;top:14.5%" data-i="3" aria-label="Filet trop fin">4</button><button class="pin" style="left:10.5%;top:66%" data-i="4" aria-label="Noir en quadrichromie">5</button><button class="pin" style="left:52%;top:48%" data-i="5" aria-label="Séparation incorrecte">6</button><button class="pin" style="left:96.5%;top:41%" data-i="6" aria-label="Texte trop petit">7</button></div>
+      <div class="spot-panel">
+        <div class="spot-zoom"><img src="assets/pinot/z-finesse-zoom.webp" alt="" loading="lazy"></div>
+        <h4></h4><p></p>
+      </div>
+      <ol class="spot-list spot-7"><li data-i="0"><button><b>1</b>Dorure trop fine</button></li><li data-i="1"><button><b>2</b>Dorure en quadrichromie</button></li><li data-i="2"><button><b>3</b>Absence de calques</button></li><li data-i="3"><button><b>4</b>Filet trop fin</button></li><li data-i="4"><button><b>5</b>Noir en quadrichromie</button></li><li data-i="5"><button><b>6</b>Séparation incorrecte</button></li><li data-i="6"><button><b>7</b>Texte trop petit</button></li></ol>
+    </div>
+
+    <h3 class="sub-h">Ce qui est corrigé</h3>
+    <p class="small center">Les sept points sont repris un par un, en commençant par le plus sensible : la dorure.</p>
+    <ul class="fix rv">
+      <li class="fix-key">
+        <div>
+          <h4>Dorure épaissie</h4>
+          <p class="fix-v"><s>0,25 mm</s><span aria-hidden="true">→</span><b>0,35 mm</b></p>
+          <p>Une dorure se frappe à chaud, avec un cliché. Si le trait est trop fin, l'or se transfère mal : lettres incomplètes, filet interrompu.</p>
+          <p>« Vin d'Alsace » et son filet sont donc épaissis d'environ 0,1 mm. L'intérieur des lettres reste assez ouvert pour ne pas se boucher à la frappe.</p>
+        </div>
+        <figure><img src="assets/pinot/z-finesse-ko.webp" alt="Dorure du fichier reçu, traits fins" width="945" height="321" loading="lazy"><figcaption>Fichier reçu : filet de 0,25 mm</figcaption></figure>
+        <figure><img src="assets/pinot/z-finesse-ok.webp" alt="Dorure du fichier conforme, traits épaissis" width="945" height="321" loading="lazy"><figcaption>Fichier conforme : filet de 0,35 mm</figcaption></figure>
+      </li>
+      <li><div class="fix-i"><img src="assets/pinot/z-dorure-ok.webp" alt="" loading="lazy"></div><h4>Dorure en ton direct</h4><p class="fix-v"><s>4 encres</s><span aria-hidden="true">→</span><b>1 ton direct</b></p><p>« Vin d'Alsace » et son filet passent dans une teinte dédiée, nommée « Foil ». La couleur à l'écran n'est qu'un repère : l'or vient de la dorure.</p></li>
+      <li><div class="fix-i"><img src="assets/pinot/z-calques-ok.webp" alt="" loading="lazy"></div><h4>Calques séparés</h4><p class="fix-v"><s>1 calque</s><span aria-hidden="true">→</span><b>3 calques</b></p><p>La maquette, la dorure et la découpe ont chacune leur calque. Chaque élément se retrouve et se contrôle séparément.</p></li>
+      <li><div class="fix-i"><img src="assets/pinot/z-filet-ok.webp" alt="" loading="lazy"></div><h4>Filet épaissi</h4><p class="fix-v"><s>0,1 mm</s><span aria-hidden="true">→</span><b>0,2 mm</b></p><p>Le filet noir de la contre-étiquette est doublé pour tenir à l'impression sur toute sa longueur.</p></li>
+      <li><div class="fix-i"><img src="assets/pinot/z-noir-ok.webp" alt="" loading="lazy"></div><h4>Noir à 100 %</h4><p class="fix-v"><s>370 % d'encre</s><span aria-hidden="true">→</span><b>100 % d'encre</b></p><p>Les textes noirs et le gencod passent sur une seule encre. Il n'y a plus de repérage à tenir entre quatre encres.</p></li>
+      <li><div class="fix-i"><img src="assets/pinot/z-separation-ok.webp" alt="" loading="lazy"></div><h4>Séparations complètes</h4><p class="fix-v"><s>4 plans</s><span aria-hidden="true">→</span><b>6 plans</b></p><p>Cyan, magenta, jaune et noir, plus la dorure (Foil) et la découpe (Cut), chacune sur son propre plan.</p></li>
+      <li><div class="fix-i"><img src="assets/pinot/z-texte-ok.webp" alt="" loading="lazy"></div><h4>Textes agrandis</h4><p class="fix-v"><s>3,5 pt</s><span aria-hidden="true">→</span><b>5,5 pt</b></p><p>Les trois paragraphes de la contre-étiquette sont recomposés dans un corps lisible.</p></li>
+    </ul>
+
+    <div class="layers rv" data-couches="vin">
+      <h3>L'étiquette, couche par couche</h3>
+      <canvas role="img" aria-label="Animation : le cyan, le magenta, le jaune, le noir, la dorure et le tracé de découpe s'empilent sur le papier, puis la dorure est frappée et les deux étiquettes sont découpées"></canvas>
+      <ol class="layers-k" aria-hidden="true">
+        <li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#bd9e4c">Dorure (Foil)</li><li class="k-line" style="--k:#009fe3">Découpe et marge</li>
+      </ol>
+      <p class="small">Séparations du fichier d'impression, étiquette et contre-étiquette. La dorure se frappe à chaud, après l'impression. Filet continu : la découpe. Filet discontinu : la marge de sécurité.</p>
+      <button type="button" class="layers-r">↻ Rejouer</button>
+    </div>
+
+    <div class="blanc final rv">
+      <div class="blanc-t">
+        <p class="eyebrow">Le résultat</p>
+        <h3>Un fichier opérationnel pour la production.</h3>
+        <p>L'étiquette et la contre-étiquette sont remises en conformité. La dorure est épaissie et isolée sur son plan, la découpe est identifiée, les textes sont lisibles.</p>
+        <p>Il reste au domaine à valider les textes, les mentions réglementaires et le BAT.</p>
+      </div>
+      <figure class="final-v"><img src="assets/pinot/bouteille.webp" alt="Bouteille de Pinot Noir avec son étiquette" width="250" height="680" loading="lazy"></figure>
+    </div>
+
+    <div class="rv bill">
+      <div><span>Diagnostic</span><b class="red">offert</b></div>
+      <div><span>Étiquette, mise en conformité</span><b>50 €</b></div>
+      <div><span>Contre-étiquette, référence suivante</span><b>25 €</b></div>
+      <div class="tot"><span>Total</span><b>75 €</b></div>
+    </div>
+    <p class="small center">Aux tarifs de l'offre Essentiel, pour 2 références : l'étiquette et la contre-étiquette. Un nouveau millésime ou une autre cuvée ? Le fichier remis au propre sert de base.</p>
+    </div>
   </div>
 </section>
 
@@ -292,31 +369,36 @@
 <script src="https://tally.so/widgets/embed.js" async></script>
 <script>
 {
-  const c=document.getElementById('cmp'), r=c.querySelector('input');
-  const set=v=>{r.value=v;c.style.setProperty('--p',v+'%')};
-  r.addEventListener('input',()=>set(r.value));
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
   const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.15});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  // curseur avant/après : un par cas type, avec un balayage au premier affichage
+  document.querySelectorAll('.cmp').forEach(c=>{
+  const r=c.querySelector('input'), set=v=>{r.value=v;c.style.setProperty('--p',v+'%')};
+  r.addEventListener('input',()=>set(r.value));
   let swept=false;
   const so=new IntersectionObserver(es=>{
     if(swept||calm||!es[0].isIntersecting)return; swept=true; so.disconnect();
     const t0=performance.now(), frames=[[0,50],[700,85],[1500,15],[2300,50]];
-    const step=t=>{const d=t-t0;let i=frames.findIndex(f=>f[0]>d);if(i<0){set(50);return}
+    const step=t=>{const d=Math.max(0,t-t0);let i=frames.findIndex(f=>f[0]>d);if(i<0){set(50);return}
       const [ta,va]=frames[i-1],[tb,vb]=frames[i],k=(d-ta)/(tb-ta),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
       set(Math.round(va+(vb-va)*e));requestAnimationFrame(step)};
     requestAnimationFrame(step);
   },{threshold:.6});
   so.observe(c);
   r.addEventListener('pointerdown',()=>{swept=true});
-  const Z=[["codebarre","Gencod pixelisé","Le code-barres est une image basse définition : les barres sont irrégulières et il peut devenir illisible en caisse."],["logo","Logo pixelisé","Le logo est une image, pas un tracé vectoriel : ses contours sortent en escalier à l'impression."],["dimensions","Mauvaises dimensions","Le document mesure 173,2 × 88,3 mm : ce n'est pas le format demandé par l'imprimeur."],["noir","Noir mal paramétré","Le noir est composé des quatre encres (C 69, M 60, J 71, N 78), soit 278 % d'encrage. Trop chargé, il bouche les textes en réserve."],["couleurs","Mode colorimétrique RVB","Le fichier est en RVB au lieu de CMJN : les couleurs changent à l'impression."],["texte","Texte trop fin","Les déliés blancs sur fond noir sont trop fins : l'encre les rebouche et le texte devient illisible."]];
-  const sp=document.querySelector('.spot');
-  const pick=i=>{const z=Z[i];document.getElementById('zimg').src='assets/z-'+z[0]+'.webp?v=2';
-    document.getElementById('zt').textContent=(+i+1)+'. '+z[1];document.getElementById('zd').textContent=z[2];
-    sp.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('act',e.dataset.i==i))};
-  sp.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(t.dataset.i)});
-  pick(0);
+  });
+  // points cliquables : image du zoom, titre, explication
+  const Z={'cas-brasserie':[["z-codebarre.webp?v=2","Gencod pixelisé","Le code-barres est une image basse définition : les barres sont irrégulières et il peut devenir illisible en caisse."],["z-logo.webp?v=2","Logo pixelisé","Le logo est une image, pas un tracé vectoriel : ses contours sortent en escalier à l'impression."],["z-dimensions.webp?v=2","Mauvaises dimensions","Le document mesure 173,2 × 88,3 mm : ce n'est pas le format demandé par l'imprimeur."],["z-noir.webp?v=2","Noir mal paramétré","Le noir est composé des quatre encres (C 69, M 60, J 71, N 78), soit 278 % d'encrage. Trop chargé, il bouche les textes en réserve."],["z-couleurs.webp?v=2","Mode colorimétrique RVB","Le fichier est en RVB au lieu de CMJN : les couleurs changent à l'impression."],["z-texte.webp?v=2","Texte trop fin","Les déliés blancs sur fond noir sont trop fins : l'encre les rebouche et le texte devient illisible."]],
+    'cas-vin':[["pinot/z-finesse-zoom.webp", "Dorure trop fine", "« Vin d'Alsace » et son filet sont trop fins pour une dorure à chaud. L'or risque de mal se transférer : lettres incomplètes, filet interrompu."], ["pinot/z-dorure-ko.webp", "Dorure en quadrichromie", "L'or est un dégradé composé en CMJN : il sortirait en brun imprimé, sans brillance. Une dorure demande une teinte à part, en ton direct."], ["pinot/z-calques-ko.webp", "Absence de calques", "Tout est sur un seul calque. L'imprimeur ne peut pas isoler la dorure ou la découpe du reste de la maquette."], ["pinot/z-filet-ko.webp", "Filet trop fin", "Le filet de la contre-étiquette mesure 0,1 mm. À cette épaisseur, il risque de s'interrompre ou de disparaître à l'impression."], ["pinot/z-noir-ko.webp", "Noir en quadrichromie", "Le noir est composé des quatre encres (C 82, M 98, J 90, N 100), soit 370 % d'encrage. Au moindre défaut de repérage, les petits textes bavent en couleur."], ["pinot/z-separation-ko.webp", "Séparation incorrecte", "L'aperçu ne montre que cyan, magenta, jaune et noir. Il manque un plan pour la dorure et un plan pour la découpe."], ["pinot/z-texte-ko.webp", "Texte trop petit", "Les paragraphes de la contre-étiquette sont en 3,5 pt, avec des lettres resserrées. C'est trop petit pour être lu et imprimé proprement."]]};
+  document.querySelectorAll('.spot').forEach(sp=>{
+    const list=Z[sp.closest('.case').id], panel=sp.querySelector('.spot-panel');
+    const pick=i=>{const [img,title,text]=list[i];panel.querySelector('.spot-zoom img').src='assets/'+img;
+      panel.querySelector('h4').textContent=(+i+1)+'. '+title;panel.querySelector('p').textContent=text;
+      sp.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('act',e.dataset.i==i))};
+    sp.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)pick(t.dataset.i)});
+    pick(0)});
   const V=document.getElementById('var');
   V.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=+b.dataset.v;
     V.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-selected',x===b));
@@ -351,6 +433,7 @@
   addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
 </script>
-<script src="couches.js?v=3" defer></script>
+<script src="couches.js?v=6" defer></script>
+<script src="cas.js?v=1" defer></script>
 </body>
 </html>

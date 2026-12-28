@@ -539,3 +539,74 @@ footer a{color:#fff}
 }
 .top .btn{white-space:nowrap}
 @media (max-width:350px){nav{gap:4px}.top-in>nav>.btn{padding:8px 10px;font-size:12px}}
+
+/* sélecteur de cas types : cartes avec vignette, volontairement distinctes des onglets ronds de la gamme */
+.cases{margin-bottom:72px}
+.cases-t{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:17px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.cases-l{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
+.cases-l button{font:inherit;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.cases-l button:hover{border-color:var(--peri)}
+.cases-l button:focus-visible,.case-next:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cases-l button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.cases-v{display:grid;place-items:center;height:104px;border-radius:10px;background:var(--paper);margin-bottom:14px;overflow:hidden}
+.cases-v img{max-height:84px;max-width:88%;width:auto}
+.cases-l b{display:block;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:900;font-size:22px;line-height:1.1;color:var(--blue)}
+.cases-l [aria-selected=true] b{color:#fff}
+.cases-l small{font-size:15px;color:var(--mute)}
+.cases-l [aria-selected=true] small{color:rgba(255,255,255,.78)}
+.case.enter{animation:case-in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes case-in{from{opacity:0;transform:translateY(14px)}}
+.case-next{display:block;margin:56px auto 0;font:600 17px Barlow,sans-serif;color:var(--blue);background:#fff;border:2px solid var(--blue);border-radius:40px;padding:13px 28px;cursor:pointer;transition:background .2s,color .2s}
+.case-next:hover{background:var(--blue);color:#fff}
+@media (max-width:900px){
+  .cases{margin-bottom:52px}
+  .cases-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .cases-l button{padding:10px;border-radius:14px}
+  .cases-v{height:76px;margin-bottom:10px}
+  .cases-v img{max-height:60px}
+  .cases-l b{font-size:19px}
+}
+
+/* cas type : corrections point par point, puis bouteille */
+.fix{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fix li{border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px}
+.fix-i{background:#535353;border-radius:12px;height:190px;display:grid;place-items:center;overflow:hidden;margin-bottom:18px}
+.fix-i img{max-height:190px;width:auto}
+.fix h4{font-size:21px;margin:0 0 4px}
+.fix p{font-size:15px;color:var(--mute);margin:0}
+.fix .fix-v{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:17px;margin-bottom:8px}
+.fix-v b{color:#1c7a3d;font-weight:800}
+.final-v{margin:0;background:var(--paper);border-radius:22px;padding:28px}
+.final-v img{height:520px;width:auto;margin:0 auto}
+@media (max-width:900px){.fix{grid-template-columns:repeat(2,minmax(0,1fr))}.final-v img{height:420px}}
+@media (max-width:640px){.fix{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* défauts : la liste passe sous l'étiquette, les deux colonnes finissent à la même hauteur */
+.spot{grid-template:"img panel" auto "list panel" 1fr/minmax(0,1.6fr) minmax(0,1fr);gap:20px 32px;align-items:stretch}
+.spot-img{grid-area:img;align-self:start}
+.spot-panel{grid-area:panel;display:flex;flex-direction:column}
+.spot-panel p{margin:0;min-height:4.7em}
+.spot-zoom{position:relative;flex:1 0 220px}
+.spot-zoom img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.spot-list{grid-area:list;margin:0;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px 12px}
+.spot-list button{height:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;transition:background .2s,border-color .2s}
+.spot-list button:hover{border-color:var(--peri)}
+.spot-list li.act button{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (max-width:900px){.spot{grid-template:"img" auto "panel" auto "list" auto/minmax(0,1fr)}}
+@media (max-width:480px){.spot-list button{padding:9px 10px;font-size:14px;gap:8px}}
+#cas-vin .spot-zoom{background:#535353}
+/* vue rapprochée de la dorure : les bords du cadre s'estompent */
+[data-couches=vin] canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect}
+/* sept défauts : le premier, le plus sensible, prend toute la largeur */
+.spot-7{grid-template-rows:repeat(4,1fr)}
+.spot-7 li:first-child{grid-column:1/3}
+.fix .fix-key{grid-column:1/-1;display:grid;grid-template:"t a" 1fr "t b" 1fr/minmax(0,1fr) minmax(0,1.25fr);gap:20px 40px;align-items:center;padding:28px;background:var(--paper);border-color:transparent}
+.fix-key>div{grid-area:t}
+.fix-key h4{font-size:28px;font-weight:900}
+.fix .fix-key .fix-v{font-size:24px;margin-bottom:14px}
+.fix .fix-key p{font-size:16px}
+.fix .fix-key p+p:not(.fix-v){margin-top:.8em}
+.fix-key figure{margin:0}
+.fix-key img{width:100%;border-radius:12px}
+.fix-key figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.fix .fix-key{grid-template:"t" auto "a" auto "b" auto/minmax(0,1fr);padding:20px}}
