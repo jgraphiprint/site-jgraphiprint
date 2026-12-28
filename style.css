@@ -580,3 +580,18 @@ footer a{color:#fff}
 .final-v img{height:520px;width:auto;margin:0 auto}
 @media (max-width:900px){.fix{grid-template-columns:repeat(2,minmax(0,1fr))}.final-v img{height:420px}}
 @media (max-width:640px){.fix{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* défauts : la liste passe sous l'étiquette, les deux colonnes finissent à la même hauteur */
+.spot{grid-template:"img panel" auto "list panel" 1fr/minmax(0,1.6fr) minmax(0,1fr);gap:20px 32px;align-items:stretch}
+.spot-img{grid-area:img;align-self:start}
+.spot-panel{grid-area:panel;display:flex;flex-direction:column}
+.spot-panel p{margin:0;min-height:4.7em}
+.spot-zoom{position:relative;flex:1 0 220px}
+.spot-zoom img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain}
+.spot-list{grid-area:list;margin:0;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px 12px}
+.spot-list button{height:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;transition:background .2s,border-color .2s}
+.spot-list button:hover{border-color:var(--peri)}
+.spot-list li.act button{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (max-width:900px){.spot{grid-template:"img" auto "panel" auto "list" auto/minmax(0,1fr)}}
+@media (max-width:480px){.spot-list button{padding:9px 10px;font-size:14px;gap:8px}}
+#cas-vin .spot-zoom{background:#535353}
