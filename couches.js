@@ -4,15 +4,18 @@
 // Un cas par bloc .layers : data-couches="biere" (métallisé, blanc de soutien, vernis) ou "vin" (papier, dorure).
 const CAS={
   biere:{dir:'assets/',ph:728,support:'Papier métallisé',steps:[['white',.5],['c',1.3],['m',2],['j',2.7],['n',3.4],['varnish',4.3]],die:5.2},
-  vin:{dir:'assets/pinot/',ph:652,support:'Papier',steps:[['c',.5],['m',1.2],['j',1.9],['n',2.6],['foil',3.6]],die:4.6}
+  vin:{dir:'assets/pinot/',ph:652,support:'Papier',steps:[['c',.5],['m',1.2],['j',1.9],['n',2.6],['foil',3.4]],die:4.3,hit:8.6,motif:[.29,.798]}
 };
 document.querySelectorAll('.layers').forEach(box=>{
   const cas=CAS[box.dataset.couches], foil=cas.steps.some(s=>s[0]==='foil');
   const cv=box.querySelector('canvas'), g=cv.getContext('2d');
   const keys=[...box.querySelectorAll('.layers-k li')], replay=box.querySelector('.layers-r');
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PW=1400, PH=cas.ph, TOP=cas.steps.length+1, SPEED=2; // T et END en secondes, avant accélération
-  const T={die:cas.die, merge:cas.die+1.6, cut:cas.die+3.9, sheen:cas.die+5}, END=cas.die+6.8;
+  // la dorure est montrée de plus près : plaques plus fines sur grand écran
+  const HD=foil&&innerWidth>700?1.5:1, PW=1400*HD, PH=cas.ph*HD, TOP=cas.steps.length+1, SPEED=2; // T et END en secondes, avant accélération
+  // hit : instant où la dorure frappe l'étiquette assemblée, entre l'impression et la découpe
+  const cutAt=foil?cas.hit+2.6:cas.die+3.9;
+  const T={die:cas.die, merge:cas.die+1.6, hit:cas.hit, cut:cutAt, sheen:cutAt+1.1}, END=cutAt+2.9;
   const NAMES={white:'Blanc de soutien',c:'Cyan',m:'Magenta',j:'Jaune',n:'Noir',varnish:'Vernis',foil:'Dorure (Foil)'};
   const clamp=v=>Math.min(1,Math.max(0,v)), mix=(a,b,k)=>a+(b-a)*k;
   const out=k=>1-(1-k)**3, inOut=k=>k<.5?4*k**3:1-(-2*k+2)**3/2;
@@ -41,17 +44,20 @@ document.querySelectorAll('.layers').forEach(box=>{
     const leaf=foil&&sheet(c=>{c.fillStyle=gold(c);c.fillRect(0,0,PW,PH);cut(c,'destination-in',spot)});
     // feuille imprimée complète, avec fond perdu et support autour
     const printed=sheet(c=>{c.drawImage(support,0,0);
-      if(foil){c.globalCompositeOperation='multiply';plates.forEach(p=>c.drawImage(p,0,0));c.globalCompositeOperation='source-over';c.drawImage(leaf,0,0);return}
+      if(foil){c.globalCompositeOperation='multiply';plates.forEach(p=>c.drawImage(p,0,0));return}
       const f=sheet(d=>{d.drawImage(final,0,0,PW,PH);d.globalCompositeOperation='destination-in';d.drawImage(shape,0,0,PW,PH)});c.drawImage(f,0,0)});
+    // dorure posée : un liseré sombre et un liseré clair donnent le creux de la frappe
+    const gilt=foil&&sheet(c=>{c.globalAlpha=.55;c.drawImage(flat(spot,'#5d4212'),0,-1.4*HD);c.globalAlpha=1;c.drawImage(flat(spot,'#fff'),0,1.2*HD);c.drawImage(leaf,0,0)});
+    const done=foil?sheet(c=>{c.drawImage(printed,0,0);c.drawImage(gilt,0,0)}):printed;
     // contour : la forme pleine moins la même forme légèrement réduite
     const edge=color=>sheet(c=>{
       if(foil){for(const [x,y] of [[-2,0],[2,0],[0,-2],[0,2]])c.drawImage(shape,x,y,PW,PH);c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,PW,PH);cut(c,'destination-out',shape);return}
       c.fillStyle=color;c.fillRect(0,0,PW,PH);cut(c,'destination-in',shape);
       c.globalCompositeOperation='destination-out';c.drawImage(shape,3,3,PW-6,PH-6)});
     L={
-      die, support, printed,
-      label:sheet(c=>{c.drawImage(printed,0,0);cut(c,'destination-in',die)}),
-      waste:sheet(c=>{c.drawImage(printed,0,0);cut(c,'destination-out',die)}),
+      die, support, printed, done, gilt,
+      label:sheet(c=>{c.drawImage(done,0,0);cut(c,'destination-in',die)}),
+      waste:sheet(c=>{c.drawImage(done,0,0);cut(c,'destination-out',die)}),
       lines:flat(lines,'#009fe3'),
       film:flat(shape,'#fff'), white:flat(spot,'#fff'), pink:flat(spot,'#e5afd1'), edge:edge('#5e63a6'),
       edge2:foil&&sheet(c=>{for(const [x,y] of [[-2,0],[2,0],[0,-2],[0,2]])c.drawImage(die,x,y,PW,PH);c.globalCompositeOperation='source-in';c.fillStyle='#5e63a6';c.fillRect(0,0,PW,PH);cut(c,'destination-out',die)}),
@@ -88,9 +94,21 @@ document.querySelectorAll('.layers').forEach(box=>{
     const ph=.42*(wide*Math.sin(.27)+wide*PH/PW*Math.cos(.27));
     const gap=(H-ph-24)/TOP*(1-k);
     const cx=mix(small?W*.345:W*.43,W/2,k), base=mix(H-ph/2-12,H/2,k);
-    const place=(z,dx,dy)=>{const c=Math.cos(rot)*s*dpr, n=Math.sin(rot)*s*dpr;
-      g.setTransform(c,n*squash,-n,c*squash,(cx+dx)*dpr,(base-z*gap+dy)*dpr)};
+    // dorure : la vue s'approche du motif, puis l'étiquette s'enfonce sous la frappe et revient
+    const near=foil?at(t,T.hit-1.5,1.1,inOut)*(1-at(t,T.cut-1,.9,inOut)):0, since=t-T.hit;
+    const press=foil&&since>0?Math.exp(-3.6*since)*Math.cos(8*since):0;
+    const zoom=(1+(small?1.3:.65)*near)*(1-.022*press), [mx,my]=(cas.motif||[.5,.5]).map((v,i)=>(v-.5)*(i?PH:PW));
+    const fx=-mx*s*zoom*near*.85, fy=-my*s*zoom*near*.4+7*press;
+    const place=(z,dx,dy)=>{const c=Math.cos(rot)*s*zoom*dpr, n=Math.sin(rot)*s*zoom*dpr;
+      g.setTransform(c,n*squash,-n,c*squash,(cx+dx+fx)*dpr,(base-z*gap+dy+fy)*dpr)};
     const put=(img,mode='source-over',a=1)=>{if(a<=0)return;g.globalCompositeOperation=mode;g.globalAlpha=a;g.drawImage(img,-PW/2,-PH/2,PW,PH)};
+    // le motif doré, suspendu au-dessus de l'étiquette (q=0), s'abat d'un coup sec (q=1)
+    const strike=(a,q)=>{if(a<=0)return;
+      const up=1-q, z=1+.3*up;
+      place(0,0,-(small?5:9)*up);
+      g.save();g.translate(mx,my);g.scale(z,z);g.translate(-mx,-my);
+      g.shadowColor=`rgba(40,30,20,${.45*a})`;g.shadowBlur=(6+22*up)*dpr;g.shadowOffsetY=(2+(small?16:30)*up)*dpr;
+      put(L.leaf,'source-over',a);g.restore();place(0,0,0)};
     const names=[], label=(txt,z,a)=>names.push([txt,z,a]);
     const loose=1-k, f=at(t,T.merge+1,.5,x=>x), u=at(t,T.cut,1,inOut);
     // une couche qui descend à sa place dans la pile ; renvoie son opacité
@@ -105,7 +123,8 @@ document.querySelectorAll('.layers').forEach(box=>{
         if(kind==='white'){put(L.white,'source-over',a);put(L.pink,'source-over',a*loose);put(L.edge,'source-over',a*.35*loose)}
         else if(kind==='varnish'){put(L.varnish,'source-over',a*loose);put(L.edge,'source-over',a*.5*loose)}
         else{put(L.film,'source-over',a*.62*loose);
-          if(kind==='foil')put(L.leaf,'source-over',a);else put(L.plates[kind],'multiply',a);
+          // la dorure ne se fond pas avec les encres : elle attend la frappe
+          if(kind==='foil')put(L.gilt,'source-over',a*clamp(1-k*2));else put(L.plates[kind],'multiply',a);
           put(L.edge,'source-over',a*.35*loose)}
       });
     }
@@ -113,13 +132,18 @@ document.querySelectorAll('.layers').forEach(box=>{
       // feuille imprimée, puis découpe : le fond perdu se détache et il reste l'étiquette
       place(0,0,0);
       if(u<1){
-        if(u===0)put(L.printed,'source-over',f);
+        if(u===0)put(foil&&since>=0?L.done:L.printed,'source-over',f);
         else{g.save();g.scale(1+.07*u,1+.07*u);put(L.waste,'source-over',1-u);g.restore();put(L.label)}
       }else put(L.label);
       if(foil&&u===1)put(L.edge2,'source-over',.5);
-      put(L.shine,'source-over',f*.8);
-      const sweep=pointer??mix(-.25,1.25,at(t,T.sheen,1.6,inOut));
-      put(glint(sweep,L.die,.22));put(glint(sweep,L.reserve,.95));
+      if(foil&&since<0)strike(clamp((t-T.hit+.95)/.45),at(t,T.hit-.3,.3,v=>v**3));
+      if(!foil||since>=0)put(L.shine,'source-over',f*.8);
+      // éclat doré bref au moment de la frappe
+      if(foil&&since>=0&&since<1.4){const e=Math.exp(-3*since);g.save();g.shadowColor=`rgba(226,170,60,${e})`;g.shadowBlur=(14+40*(1-e))*dpr;put(L.leaf,'source-over',e);g.restore();g.globalAlpha=1}
+      const gilding=foil&&t<T.cut;
+      const sweep=pointer??(gilding?mix(.02,.62,at(t,T.hit+.35,1.5,inOut)):mix(-.25,1.25,at(t,T.sheen,1.6,inOut)));
+      if(!gilding)put(glint(sweep,L.die,.22));
+      if(!foil||since>=0)put(glint(sweep,L.reserve,foil?.62:.95));
     }
     // découpe (filet continu) et marge de sécurité (filet discontinu)
     const d=drop(TOP,T.die,small?'Découpe':'Découpe et marge');

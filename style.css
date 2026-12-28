@@ -595,3 +595,5 @@ footer a{color:#fff}
 @media (max-width:900px){.spot{grid-template:"img" auto "panel" auto "list" auto/minmax(0,1fr)}}
 @media (max-width:480px){.spot-list button{padding:9px 10px;font-size:14px;gap:8px}}
 #cas-vin .spot-zoom{background:#535353}
+/* vue rapprochée de la dorure : les bords du cadre s'estompent */
+[data-couches=vin] canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect}

@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowSemiCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -232,12 +232,12 @@
     </div>
     <p class="small center">Aux tarifs de l'offre Essentiel, pour 3 fichiers prêts à partir en production. Une nouvelle bière chaque mois ? La formule Partenaire suit la gamme dans la durée.</p>
     </div>
-    <div class="case" id="cas-vin" data-nom="Domaine viticole" data-sujet="Pinot Noir" data-img="assets/pinot/conforme.webp">
+    <div class="case" id="cas-vin" data-nom="Domaine viticole" data-sujet="Pinot Noir" data-img="assets/pinot/conforme.webp?v=2">
     <h2 class="rv">Cas type : un domaine viticole veut une étiquette avec <span class="red">dorure</span>.</h2>
     <p class="rv intro">Prenons un domaine viticole alsacien qui prépare son Pinot Noir : une étiquette avec dorure et sa contre-étiquette. Le visuel est prêt, mais le fichier n'est pas conforme : l'imprimeur le refuse.</p>
 
     <div class="rv cmp" style="--p:50%">
-      <img src="assets/pinot/conforme.webp" alt="Étiquette et contre-étiquette Pinot Noir, fichier conforme" width="1600" height="745">
+      <img src="assets/pinot/conforme.webp?v=2" alt="Étiquette et contre-étiquette Pinot Noir, fichier conforme" width="1600" height="745">
       <img class="cmp-before" src="assets/pinot/non-conforme.webp" alt="Étiquette et contre-étiquette Pinot Noir, fichier non conforme" width="1600" height="745">
       <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
       <span class="cmp-tag l"><i>Pinot Noir </i>non conforme</span><span class="cmp-tag r"><i>Pinot Noir </i>conforme</span>
@@ -262,18 +262,18 @@
       <li><div class="fix-i"><img src="assets/pinot/z-calques-ok.webp" alt="" loading="lazy"></div><h4>Calques séparés</h4><p class="fix-v"><s>1 calque</s><span aria-hidden="true">→</span><b>3 calques</b></p><p>La maquette, la dorure et la découpe ont chacune leur calque. Chaque élément se retrouve et se contrôle séparément.</p></li>
       <li><div class="fix-i"><img src="assets/pinot/z-dorure-ok.webp" alt="" loading="lazy"></div><h4>Dorure en ton direct</h4><p class="fix-v"><s>4 encres</s><span aria-hidden="true">→</span><b>1 ton direct</b></p><p>« Vin d'Alsace » et son filet passent dans une teinte dédiée, nommée « Foil ». La couleur à l'écran n'est qu'un repère : l'or vient de la dorure.</p></li>
       <li><div class="fix-i"><img src="assets/pinot/z-filet-ok.webp" alt="" loading="lazy"></div><h4>Filet épaissi</h4><p class="fix-v"><s>0,1 mm</s><span aria-hidden="true">→</span><b>0,2 mm</b></p><p>Le filet est doublé pour tenir à l'impression sur toute sa longueur.</p></li>
-      <li><div class="fix-i"><img src="assets/pinot/z-noir-ok.webp" alt="" loading="lazy"></div><h4>Noir à 100 %</h4><p class="fix-v"><s>370 % d'encre</s><span aria-hidden="true">→</span><b>100 % d'encre</b></p><p>Les textes noirs passent sur une seule encre. Il n'y a plus de repérage à tenir entre quatre encres.</p></li>
+      <li><div class="fix-i"><img src="assets/pinot/z-noir-ok.webp" alt="" loading="lazy"></div><h4>Noir à 100 %</h4><p class="fix-v"><s>370 % d'encre</s><span aria-hidden="true">→</span><b>100 % d'encre</b></p><p>Les textes noirs et le gencod passent sur une seule encre. Il n'y a plus de repérage à tenir entre quatre encres.</p></li>
       <li><div class="fix-i"><img src="assets/pinot/z-separation-ok.webp" alt="" loading="lazy"></div><h4>Séparations complètes</h4><p class="fix-v"><s>4 plans</s><span aria-hidden="true">→</span><b>6 plans</b></p><p>Cyan, magenta, jaune et noir, plus la dorure (Foil) et la découpe (Cut), chacune sur son propre plan.</p></li>
       <li><div class="fix-i"><img src="assets/pinot/z-texte-ok.webp" alt="" loading="lazy"></div><h4>Textes agrandis</h4><p class="fix-v"><s>3,5 pt</s><span aria-hidden="true">→</span><b>5,5 pt</b></p><p>Les trois paragraphes de la contre-étiquette sont recomposés dans un corps lisible.</p></li>
     </ul>
 
     <div class="layers rv" data-couches="vin">
       <h3>L'étiquette, couche par couche</h3>
-      <canvas role="img" aria-label="Animation : le cyan, le magenta, le jaune, le noir, la dorure et le tracé de découpe s'empilent sur le papier, puis l'étiquette et la contre-étiquette sont découpées"></canvas>
+      <canvas role="img" aria-label="Animation : le cyan, le magenta, le jaune, le noir, la dorure et le tracé de découpe s'empilent sur le papier, puis la dorure est frappée et les deux étiquettes sont découpées"></canvas>
       <ol class="layers-k" aria-hidden="true">
         <li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#bd9e4c">Dorure (Foil)</li><li class="k-line" style="--k:#009fe3">Découpe et marge</li>
       </ol>
-      <p class="small">Séparations du fichier d'impression, étiquette et contre-étiquette. Filet continu : la découpe. Filet discontinu : la marge de sécurité.</p>
+      <p class="small">Séparations du fichier d'impression, étiquette et contre-étiquette. La dorure se frappe à chaud, après l'impression. Filet continu : la découpe. Filet discontinu : la marge de sécurité.</p>
       <button type="button" class="layers-r">↻ Rejouer</button>
     </div>
 
@@ -423,7 +423,7 @@
   addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>20),{passive:true});
 }
 </script>
-<script src="couches.js?v=4" defer></script>
+<script src="couches.js?v=5" defer></script>
 <script src="cas.js?v=1" defer></script>
 </body>
 </html>
