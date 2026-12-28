@@ -597,3 +597,16 @@ footer a{color:#fff}
 #cas-vin .spot-zoom{background:#535353}
 /* vue rapprochée de la dorure : les bords du cadre s'estompent */
 [data-couches=vin] canvas{-webkit-mask:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 96%,transparent);mask-composite:intersect}
+/* sept défauts : le premier, le plus sensible, prend toute la largeur */
+.spot-7{grid-template-rows:repeat(4,1fr)}
+.spot-7 li:first-child{grid-column:1/3}
+.fix .fix-key{grid-column:1/-1;display:grid;grid-template:"t a" 1fr "t b" 1fr/minmax(0,1fr) minmax(0,1.25fr);gap:20px 40px;align-items:center;padding:28px;background:var(--paper);border-color:transparent}
+.fix-key>div{grid-area:t}
+.fix-key h4{font-size:28px;font-weight:900}
+.fix .fix-key .fix-v{font-size:24px;margin-bottom:14px}
+.fix .fix-key p{font-size:16px}
+.fix .fix-key p+p:not(.fix-v){margin-top:.8em}
+.fix-key figure{margin:0}
+.fix-key img{width:100%;border-radius:12px}
+.fix-key figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media (max-width:900px){.fix .fix-key{grid-template:"t" auto "a" auto "b" auto/minmax(0,1fr);padding:20px}}
