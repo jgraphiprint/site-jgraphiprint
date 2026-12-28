@@ -745,18 +745,19 @@ footer a{color:#fff}
   .case-n button{font-size:14px;padding:6px 13px 6px 6px}
 }
 
-/* galerie : produit posé sur un sol, halo de la couleur de l'étiquette derrière lui */
-.gal-l li{position:relative;isolation:isolate;padding-inline:104px;background:linear-gradient(90deg,rgba(12,8,30,.88),rgba(12,8,30,.66) 48%,rgba(12,8,30,.34)),var(--bg) center/cover}
-.gal-l li:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(420px 380px at 72% 48%,color-mix(in srgb,var(--gl) 75%,transparent),transparent)}
-.gal-l li:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:150px;background:linear-gradient(rgba(8,5,22,0),rgba(8,5,22,.62) 45%,rgba(8,5,22,.8))}
-.gal-l img{height:calc(var(--h)*1.14);align-self:end;margin-bottom:calc(76px - var(--h)*.14);filter:none}
-.gal-t img{height:88px;max-width:none}
+/* galerie : --w = largeur du produit, la même échelle pour toutes les canettes (33 et 44 cl) ; l'image déborde de 20 % de chaque côté et de 25 % en bas (ombre et reflet) */
+.gal-l li{position:relative;isolation:isolate;height:640px;padding-inline:104px;background:linear-gradient(90deg,rgba(12,8,30,.88),rgba(12,8,30,.66) 48%,rgba(12,8,30,.34)),var(--bg) center/cover}
+.gal-l li:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(400px 360px at 72% 52%,color-mix(in srgb,var(--gl) 75%,transparent),transparent)}
+.gal-l li:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:128px;background:radial-gradient(300px 60px at 72% 46%,rgba(255,255,255,.2),transparent),linear-gradient(rgba(8,5,22,0),rgba(8,5,22,.6))}
+.gal-l img{width:calc(var(--w)*1.4);height:auto;align-self:end;margin-bottom:calc(72px - var(--w)*.25);filter:none}
+.gal-t img{width:calc(var(--w)*.21);height:auto;max-width:none;align-self:end;margin-bottom:-4px}
 .gal-t button{overflow:hidden}
 @media (max-width:900px){
-  .gal-l li{padding:24px 24px 30px;grid-template-rows:430px 1fr;background:linear-gradient(rgba(12,8,30,.3),rgba(12,8,30,.4) 40%,rgba(12,8,30,.94) 72%),var(--bg) center/cover}
-  .gal-l li:before{background:radial-gradient(230px 230px at 50% 220px,color-mix(in srgb,var(--gl) 75%,transparent),transparent)}
-  .gal-l li:after{display:none}
-  .gal-l img{height:min(calc(var(--h)*.86),430px);align-self:end;margin-bottom:0}
+  .gal-l li{height:auto;padding:24px 24px 30px;grid-template-rows:430px 1fr;background:linear-gradient(rgba(12,8,30,.3),rgba(12,8,30,.4) 40%,rgba(12,8,30,.94) 72%),var(--bg) center/cover}
+  .gal-l li:before{background:radial-gradient(230px 230px at 50% 230px,color-mix(in srgb,var(--gl) 75%,transparent),transparent)}
+  .gal-l li:after{top:392px;bottom:auto;height:60px;background:radial-gradient(150px 28px at 50% 50%,rgba(255,255,255,.18),transparent)}
+  .gal-l img{width:calc(var(--w)*1.06);align-self:end;margin-bottom:0}
+  .gal-t img{width:calc(var(--w)*.165)}
 }
 .step .crea-e>img{margin-top:0}
 @media (max-width:900px){.case-next{max-width:calc(100% - 40px);padding-inline:20px}}
