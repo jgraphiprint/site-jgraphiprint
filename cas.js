@@ -4,9 +4,8 @@
   const section=document.getElementById('exemple'), box=section.querySelector('.cases');
   const cases=[...section.querySelectorAll('.case')];
   if(cases.length>1){
-    const title=document.createElement('p'), list=document.createElement('div');
-    title.className='cases-t';title.id='cases-t';title.textContent='Choisissez un cas type';
-    list.className='cases-l';list.setAttribute('role','tablist');list.setAttribute('aria-labelledby','cases-t');
+    const list=document.createElement('div');
+    list.className='cases-l';list.setAttribute('role','tablist');list.setAttribute('aria-label','Choisissez un cas type');
     list.style.setProperty('--n',cases.length);
 
     const tabs=cases.map(c=>{
@@ -29,15 +28,25 @@
       const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(!step)return;
       e.preventDefault();const k=(tabs.indexOf(document.activeElement)+step+tabs.length)%tabs.length;choose(k);tabs[k].focus()});
 
+    // sommaire des étapes dans l'en-tête de chaque cas
+    cases.forEach(c=>{
+      const steps=[...c.querySelectorAll('.step')], nav=document.createElement('ol');
+      nav.className='case-n';
+      steps.forEach((s,i)=>{
+        const li=document.createElement('li'), b=document.createElement('button'), n=document.createElement('span');
+        b.type='button';n.textContent=i+1;b.append(n,s.querySelector('h3').textContent);
+        b.addEventListener('click',()=>s.scrollIntoView());li.append(b);nav.append(li)});
+      c.querySelector('.case-h').append(nav)});
+
     // en bas de chaque cas : passer au suivant sans remonter toute la section
     cases.forEach((c,i)=>{
       const k=(i+1)%cases.length, b=document.createElement('button');
       b.type='button';b.className='case-next';b.textContent='Cas suivant : '+cases[k].dataset.nom+' →';
-      b.addEventListener('click',()=>{choose(k);section.scrollIntoView({behavior:'instant'});tabs[k].focus({preventScroll:true})});
+      b.addEventListener('click',()=>{choose(k);box.scrollIntoView({behavior:'instant'});tabs[k].focus({preventScroll:true})});
       c.append(b)});
 
-    const fromHash=()=>{const k=cases.findIndex(c=>'#'+c.id===location.hash);if(k<0)return false;show(k,false);section.scrollIntoView({behavior:'instant'});return true};
-    box.append(title,list);box.hidden=false;
+    const fromHash=()=>{const k=cases.findIndex(c=>'#'+c.id===location.hash);if(k<0)return false;show(k,false);box.scrollIntoView({behavior:'instant'});return true};
+    box.append(list);box.hidden=false;
     if(!fromHash())show(0,false);
     addEventListener('hashchange',fromHash);
   }

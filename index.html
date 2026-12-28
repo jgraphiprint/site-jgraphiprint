@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowSemiCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     <nav>
       <div class="menu" id="menu">
       <a href="#offres">Offres</a>
-      <a href="#exemple">Cas type</a>
+      <a href="#exemple">Cas types</a>
       <a href="creations.html">Créations</a>
       <a href="#qui">À propos</a>
       <a class="btn btn-sm btn-ghost nav-diag" href="https://tally.so/r/xVQkad" target="_blank" rel="noopener" data-tally-open="xVQkad" data-tally-layout="modal" data-tally-width="640" data-tally-overlay="1">Diagnostic offert</a>
@@ -156,23 +156,27 @@
 
 <section id="exemple">
   <div class="wrap">
+    <div class="ex-h">
+      <h2 class="rv">Cas types : du <span class="red">besoin</span> au résultat.</h2>
+      <p class="rv intro">Choisissez un besoin et suivez les étapes, de la situation de départ jusqu'au prix.</p>
+    </div>
     <!-- Sélecteur de cas : construit par cas.js à partir des blocs .case, affiché dès qu'il y en a deux -->
     <div class="cases" hidden></div>
-    <div class="case" id="cas-brasserie" data-nom="Brasserie" data-sujet="Hop &amp; Grain" data-img="assets/conforme.webp?v=2">
-    <h2 class="rv">Cas type : une brasserie veut <span class="red">décliner</span> sa bière.</h2>
-    <p class="rv intro">Prenons une brasserie avec une première référence, une blanche, imprimée sur papier métallisé. Son fichier n'est pas conforme : l'imprimeur le refuse. Deux nouvelles recettes doivent aussi sortir.</p>
-
-    <div class="rv cmp" style="--p:50%">
-      <img src="assets/conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier conforme" width="1600" height="811">
-      <img class="cmp-before" src="assets/non-conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier non conforme" width="1600" height="811">
-      <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
-      <span class="cmp-tag l"><i>Hop &amp; Grain </i>non conforme</span><span class="cmp-tag r"><i>Hop &amp; Grain </i>conforme</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Comparer le fichier non conforme et le fichier conforme">
+    <div class="case" id="cas-brasserie" data-nom="Mise en conformité et déclinaison" data-sujet="Brasserie · Hop &amp; Grain" data-img="assets/conforme.webp?v=2">
+    <header class="case-h">
+      <p class="eyebrow">Cas type · Brasserie, Hop &amp; Grain</p>
+      <h2>Remettre un fichier en conformité, puis <span class="red">décliner</span> la gamme.</h2>
+    </header>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">1</span><div><h3>La situation</h3></div></div>
+    <dl class="facts3">
+      <div><dt>Le produit</dt><dd>Une bière blanche, première référence de la brasserie. L'étiquette est imprimée sur papier métallisé.</dd></div>
+      <div><dt>Le problème</dt><dd>Le fichier n'est pas conforme : l'imprimeur le refuse.</dd></div>
+      <div><dt>Le besoin</dt><dd>Corriger ce fichier, puis sortir deux nouvelles recettes : une fruitée et une IPA.</dd></div>
+    </dl>
     </div>
-    <p class="small center">Faites glisser le curseur pour comparer les deux fichiers. Les filets bleus du fichier conforme sont des repères de marge : ils ne s'impriment pas.</p>
-
-    <h3 class="sub-h">Ce qui bloque chez l'imprimeur</h3>
-    <p class="small center">Cliquez sur un point pour voir le défaut en détail.</p>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">2</span><div><h3>Ce qui bloque chez l'imprimeur</h3><p>Six points à corriger. Cliquez sur l'un d'eux pour voir le défaut en détail.</p></div></div>
     <div class="spot rv">
       <div class="spot-img"><img src="assets/non-conforme.webp?v=2" alt="Étiquette non conforme avec les défauts repérés" width="1600" height="811" loading="lazy"><button class="pin" style="left:97%;top:39%" data-i="0" aria-label="Gencod pixelisé">1</button><button class="pin" style="left:50%;top:30%" data-i="1" aria-label="Logo pixelisé">2</button><button class="pin" style="left:80%;top:93%" data-i="2" aria-label="Mauvaises dimensions">3</button><button class="pin" style="left:23%;top:67%" data-i="3" aria-label="Noir mal paramétré">4</button><button class="pin" style="left:74%;top:55%" data-i="4" aria-label="Mode colorimétrique RVB">5</button><button class="pin" style="left:11%;top:45%" data-i="5" aria-label="Texte trop fin">6</button></div>
       <div class="spot-panel">
@@ -181,6 +185,17 @@
       </div>
       <ol class="spot-list"><li data-i="0"><button><b>1</b>Gencod pixelisé</button></li><li data-i="1"><button><b>2</b>Logo pixelisé</button></li><li data-i="2"><button><b>3</b>Mauvaises dimensions</button></li><li data-i="3"><button><b>4</b>Noir mal paramétré</button></li><li data-i="4"><button><b>5</b>Mode colorimétrique RVB</button></li><li data-i="5"><button><b>6</b>Texte trop fin</button></li></ol>
     </div>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">3</span><div><h3>Ce qui est corrigé</h3><p>Faites glisser le curseur pour comparer le fichier reçu et le fichier conforme.</p></div></div>
+    <div class="rv cmp" style="--p:50%">
+      <img src="assets/conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier conforme" width="1600" height="811">
+      <img class="cmp-before" src="assets/non-conforme.webp?v=2" alt="Étiquette Hop &amp; Grain Blanche, fichier non conforme" width="1600" height="811">
+      <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
+      <span class="cmp-tag l"><i>Hop &amp; Grain </i>non conforme</span><span class="cmp-tag r"><i>Hop &amp; Grain </i>conforme</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer le fichier non conforme et le fichier conforme">
+    </div>
+    <p class="small center">Les filets bleus du fichier conforme sont des repères de marge : ils ne s'impriment pas.</p>
 
     <div class="blanc rv">
       <div class="blanc-t">
@@ -194,9 +209,10 @@
         <figcaption><span class="k-b">Blanc de soutien</span><span class="k-m">Réserve, métal visible</span></figcaption>
       </figure>
     </div>
-
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">4</span><div><h3>L'étiquette, couche par couche</h3><p>Les plans d'impression se superposent, puis l'étiquette est découpée.</p></div></div>
     <div class="layers rv" data-couches="biere">
-      <h3>L'étiquette, couche par couche</h3>
       <canvas role="img" aria-label="Animation : le blanc de soutien, le cyan, le magenta, le jaune, le noir, le vernis et le tracé de découpe s'empilent sur le papier métallisé, puis l'étiquette est découpée"></canvas>
       <ol class="layers-k" aria-hidden="true">
         <li style="--k:#e5afd1">Blanc de soutien</li><li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#c3cbe6">Vernis</li><li class="k-line" style="--k:#009fe3">Découpe et marge</li>
@@ -204,8 +220,9 @@
       <p class="small">Séparations réelles du fichier d'impression. Filet continu : la découpe. Filet discontinu : la marge de sécurité.</p>
       <button type="button" class="layers-r">↻ Rejouer</button>
     </div>
-
-    <h3 class="sub-h">Puis la gamme, déclinée</h3>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">5</span><div><h3>Le résultat et le prix</h3><p>La gamme est déclinée à partir du fichier corrigé.</p></div></div>
     <div class="var rv" id="var">
       <div class="var-tabs" role="tablist">
         <button role="tab" aria-selected="true" data-v="0" style="--c:#3aa7e8">Blanche</button>
@@ -233,21 +250,22 @@
     </div>
     <p class="small center">Aux tarifs de l'offre Essentiel, pour 3 fichiers prêts à partir en production. Une nouvelle bière chaque mois ? La formule Partenaire suit la gamme dans la durée.</p>
     </div>
-    <div class="case" id="cas-vin" data-nom="Domaine viticole" data-sujet="Pinot Noir" data-img="assets/pinot/conforme.webp?v=2">
-    <h2 class="rv">Cas type : un domaine viticole veut une étiquette avec <span class="red">dorure</span>.</h2>
-    <p class="rv intro">Prenons un domaine viticole alsacien qui prépare son Pinot Noir : une étiquette avec dorure et sa contre-étiquette. Le visuel est prêt, mais le fichier n'est pas conforme : l'imprimeur le refuse.</p>
-
-    <div class="rv cmp" style="--p:50%">
-      <img src="assets/pinot/conforme.webp?v=2" alt="Étiquette et contre-étiquette Pinot Noir, fichier conforme" width="1600" height="745">
-      <img class="cmp-before" src="assets/pinot/non-conforme.webp" alt="Étiquette et contre-étiquette Pinot Noir, fichier non conforme" width="1600" height="745">
-      <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
-      <span class="cmp-tag l"><i>Pinot Noir </i>non conforme</span><span class="cmp-tag r"><i>Pinot Noir </i>conforme</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Comparer le fichier non conforme et le fichier conforme">
     </div>
-    <p class="small center">Faites glisser le curseur pour comparer les deux fichiers. Filet bleu continu : la découpe. Filet discontinu : la marge de sécurité. Ils ne s'impriment pas.</p>
-
-    <h3 class="sub-h">Ce qui bloque chez l'imprimeur</h3>
-    <p class="small center">Cliquez sur un point pour voir le défaut en détail.</p>
+    <div class="case" id="cas-vin" data-nom="Finition dorure" data-sujet="Domaine viticole · Pinot Noir" data-img="assets/pinot/conforme.webp?v=2">
+    <header class="case-h">
+      <p class="eyebrow">Cas type · Domaine viticole, Pinot Noir</p>
+      <h2>Adapter une étiquette à la <span class="red">dorure</span>.</h2>
+    </header>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">1</span><div><h3>La situation</h3></div></div>
+    <dl class="facts3">
+      <div><dt>Le produit</dt><dd>Un Pinot Noir alsacien : une étiquette avec dorure et sa contre-étiquette.</dd></div>
+      <div><dt>Le problème</dt><dd>Le visuel est prêt, mais le fichier n'est pas conforme : l'imprimeur le refuse.</dd></div>
+      <div><dt>Le besoin</dt><dd>Adapter le fichier à la dorure à chaud et corriger le reste.</dd></div>
+    </dl>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">2</span><div><h3>Ce qui bloque chez l'imprimeur</h3><p>Sept points à corriger. Cliquez sur l'un d'eux pour voir le défaut en détail.</p></div></div>
     <div class="spot rv">
       <div class="spot-img"><img src="assets/pinot/non-conforme.webp" alt="Étiquette et contre-étiquette non conformes avec les défauts repérés" width="1600" height="745" loading="lazy"><button class="pin" style="left:43%;top:78.5%" data-i="0" aria-label="Dorure trop fine">1</button><button class="pin" style="left:16.5%;top:78.5%" data-i="1" aria-label="Dorure en quadrichromie">2</button><button class="pin" style="left:6%;top:12%" data-i="2" aria-label="Absence de calques">3</button><button class="pin" style="left:88%;top:14.5%" data-i="3" aria-label="Filet trop fin">4</button><button class="pin" style="left:10.5%;top:66%" data-i="4" aria-label="Noir en quadrichromie">5</button><button class="pin" style="left:52%;top:48%" data-i="5" aria-label="Séparation incorrecte">6</button><button class="pin" style="left:96.5%;top:41%" data-i="6" aria-label="Texte trop petit">7</button></div>
       <div class="spot-panel">
@@ -256,9 +274,18 @@
       </div>
       <ol class="spot-list spot-7"><li data-i="0"><button><b>1</b>Dorure trop fine</button></li><li data-i="1"><button><b>2</b>Dorure en quadrichromie</button></li><li data-i="2"><button><b>3</b>Absence de calques</button></li><li data-i="3"><button><b>4</b>Filet trop fin</button></li><li data-i="4"><button><b>5</b>Noir en quadrichromie</button></li><li data-i="5"><button><b>6</b>Séparation incorrecte</button></li><li data-i="6"><button><b>7</b>Texte trop petit</button></li></ol>
     </div>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">3</span><div><h3>Ce qui est corrigé</h3><p>Faites glisser le curseur pour comparer. Le détail suit, en commençant par le plus sensible : la dorure.</p></div></div>
+    <div class="rv cmp" style="--p:50%">
+      <img src="assets/pinot/conforme.webp?v=2" alt="Étiquette et contre-étiquette Pinot Noir, fichier conforme" width="1600" height="745">
+      <img class="cmp-before" src="assets/pinot/non-conforme.webp" alt="Étiquette et contre-étiquette Pinot Noir, fichier non conforme" width="1600" height="745">
+      <span class="cmp-line" aria-hidden="true"><span>⇆</span></span>
+      <span class="cmp-tag l"><i>Pinot Noir </i>non conforme</span><span class="cmp-tag r"><i>Pinot Noir </i>conforme</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer le fichier non conforme et le fichier conforme">
+    </div>
+    <p class="small center">Filet bleu continu : la découpe. Filet discontinu : la marge de sécurité. Ils ne s'impriment pas.</p>
 
-    <h3 class="sub-h">Ce qui est corrigé</h3>
-    <p class="small center">Les sept points sont repris un par un, en commençant par le plus sensible : la dorure.</p>
     <ul class="fix rv">
       <li class="fix-key">
         <div>
@@ -277,9 +304,10 @@
       <li><div class="fix-i"><img src="assets/pinot/z-separation-ok.webp" alt="" loading="lazy"></div><h4>Séparations complètes</h4><p class="fix-v"><s>4 plans</s><span aria-hidden="true">→</span><b>6 plans</b></p><p>Cyan, magenta, jaune et noir, plus la dorure (Foil) et la découpe (Cut), chacune sur son propre plan.</p></li>
       <li><div class="fix-i"><img src="assets/pinot/z-texte-ok.webp" alt="" loading="lazy"></div><h4>Textes agrandis</h4><p class="fix-v"><s>3,5 pt</s><span aria-hidden="true">→</span><b>5,5 pt</b></p><p>Les trois paragraphes de la contre-étiquette sont recomposés dans un corps lisible.</p></li>
     </ul>
-
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">4</span><div><h3>L'étiquette, couche par couche</h3><p>Les encres se superposent, la dorure est frappée, puis les étiquettes sont découpées.</p></div></div>
     <div class="layers rv" data-couches="vin">
-      <h3>L'étiquette, couche par couche</h3>
       <canvas role="img" aria-label="Animation : le cyan, le magenta, le jaune, le noir, la dorure et le tracé de découpe s'empilent sur le papier, puis la dorure est frappée et les deux étiquettes sont découpées"></canvas>
       <ol class="layers-k" aria-hidden="true">
         <li style="--k:#009fe3">Cyan</li><li style="--k:#e6007e">Magenta</li><li style="--k:#ffdd00">Jaune</li><li style="--k:#1d1d1b">Noir</li><li style="--k:#bd9e4c">Dorure (Foil)</li><li class="k-line" style="--k:#009fe3">Découpe et marge</li>
@@ -287,10 +315,11 @@
       <p class="small">Séparations du fichier d'impression, étiquette et contre-étiquette. La dorure se frappe à chaud, après l'impression. Filet continu : la découpe. Filet discontinu : la marge de sécurité.</p>
       <button type="button" class="layers-r">↻ Rejouer</button>
     </div>
-
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">5</span><div><h3>Le résultat et le prix</h3></div></div>
     <div class="blanc final rv">
       <div class="blanc-t">
-        <p class="eyebrow">Le résultat</p>
         <h3>Un fichier opérationnel pour la production.</h3>
         <p>L'étiquette et la contre-étiquette sont remises en conformité. La dorure est épaissie et isolée sur son plan, la découpe est identifiée, les textes sont lisibles.</p>
         <p>Il reste au domaine à valider les textes, les mentions réglementaires et le BAT.</p>
@@ -305,6 +334,124 @@
       <div class="tot"><span>Total</span><b>75 €</b></div>
     </div>
     <p class="small center">Aux tarifs de l'offre Essentiel, pour 2 références : l'étiquette et la contre-étiquette. Un nouveau millésime ou une autre cuvée ? Le fichier remis au propre sert de base.</p>
+    </div>
+    </div>
+    <div class="case" id="cas-creation" data-nom="Création" data-sujet="Bière · StarJuice" data-img="assets/creation/etiquette.webp">
+    <header class="case-h">
+      <p class="eyebrow">Cas type · Bière, StarJuice</p>
+      <h2>Créer une étiquette, du brief à la <span class="red">canette</span>.</h2>
+    </header>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">1</span><div><h3>Le brief et l'illustration</h3><p>Le point de départ, et le dessin qui en découle.</p></div></div>
+    <div class="crea">
+      <article class="crea-b rv">
+        <h3>Une fusée pour une bière à la framboise.</h3>
+        <dl>
+          <div><dt>Le produit</dt><dd>StarJuice, une sour à la framboise, en canette de 33&nbsp;cl.</dd></div>
+          <div><dt>L'idée</dt><dd>Le nom évoque l'espace : une fusée qui décolle, dans une vraie illustration.</dd></div>
+          <div><dt>L'ambiance</dt><dd>Des couleurs intenses, et du rose pour rappeler la framboise.</dd></div>
+          <div><dt>À prévoir</dt><dd>Le nom bien visible, les ingrédients, les mentions, le code-barres, le lot et la date.</dd></div>
+        </dl>
+      </article>
+      <figure class="crea-i rv">
+        <img src="assets/creation/trait.webp" alt="Dessin au trait : une fusée décolle au-dessus de montagnes, dans un nuage de fumée, sous une lune" width="1400" height="1400" loading="lazy">
+        <figcaption>L'illustration, au trait.</figcaption>
+      </figure>
+    </div>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">2</span><div><h3>L'étiquette</h3><p>L'illustration est mise en page, avec toutes les informations à faire figurer.</p></div></div>
+    <div class="crea-e rv">
+      <img src="assets/creation/etiquette.webp" alt="Étiquette StarJuice à plat : mentions à gauche, illustration et nom au centre, bande blanche à droite" width="1866" height="921" loading="lazy">
+      <ul>
+        <li><h4>Les informations</h4><p>Ingrédients, mentions et code-barres sont regroupés à gauche, sur un fond sombre et uni.</p></li>
+        <li><h4>La face avant</h4><p>La fusée attire l'œil, le nom se lit en grand. Le décor se fond dans la partie sombre.</p></li>
+        <li><h4>La bande claire</h4><p>Le nom se répète à la verticale. Le lot et la date se posent à côté, sur fond blanc.</p></li>
+      </ul>
+    </div>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">3</span><div><h3>Le produit fini</h3><p>StarJuice sur sa canette. Utilisez les flèches pour voir d'autres créations.</p></div></div>
+    <!-- Galerie : flèches, vignettes et clavier gérés par galerie.js, balayage natif au doigt -->
+    <div class="gal rv" role="group" aria-label="Galerie de créations">
+      <div class="gal-s">
+        <ul class="gal-l" tabindex="0">
+          <li style="--bg:url(assets/creation/fond.webp);--gl:#a04fc0;--w:200px" aria-label="StarJuice">
+            <div><p class="eyebrow">La canette</p><h3>Et voilà StarJuice, habillée.</h3><p class="gal-k">Sour framboise · Canette</p><p>La fusée et le nom font face au client. Les informations et la bande claire passent sur les côtés.</p></div>
+            <img src="assets/creation/canette.webp?v=3" alt="Canette StarJuice, Sour framboise" width="783" height="1129" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-savon.webp);--gl:#c08a2e;--w:158px" aria-label="Savon Onaé">
+            <div><p class="eyebrow">Autre création</p><h3>Savon Onaé</h3><p class="gal-k">Savon à l'huile de coco · Flacon pompe</p><p>Un bleu nuit sobre, relevé d'un logo et d'un filet dorés.</p></div>
+            <img src="assets/creation/savon.webp" alt="Flacon pompe Savon Onaé, Savon à l'huile de coco" width="484" height="1186" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-galaxy.webp);--gl:#3f9a4a;--w:200px" aria-label="Galaxy Tropic">
+            <div><p class="eyebrow">Autre création</p><h3>Galaxy Tropic</h3><p class="gal-k">Bière houblonnée · Canette</p><p>Un cône de houblon vert vif, lancé au milieu d'une galaxie.</p></div>
+            <img src="assets/creation/galaxy.webp?v=3" alt="Canette Galaxy Tropic, Bière houblonnée" width="664" height="1218" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-cacahuete.webp);--gl:#c9812f;--w:232px" aria-label="La Fabrique gourmande">
+            <div><p class="eyebrow">Autre création</p><h3>La Fabrique gourmande</h3><p class="gal-k">Beurre de cacahuète · Pot en verre</p><p>Une tartine généreuse, dans des tons caramel qui rappellent le produit.</p></div>
+            <img src="assets/creation/cacahuete.webp" alt="Pot en verre La Fabrique gourmande, Beurre de cacahuète" width="477" height="528" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-amasa.webp);--gl:#e0403a;--w:200px" aria-label="Amasa">
+            <div><p class="eyebrow">Autre création</p><h3>Amasa</h3><p class="gal-k">NEIPA · Canette</p><p>Des strates rouges et orangées qui s'ouvrent sur un cône de houblon doré.</p></div>
+            <img src="assets/creation/amasa.webp?v=3" alt="Canette Amasa, NEIPA" width="422" height="610" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-rhum.webp);--gl:#2fb866;--w:200px" aria-label="Leviathan">
+            <div><p class="eyebrow">Autre création</p><h3>Leviathan</h3><p class="gal-k">Rhum 12 ans d'âge · Bouteille 70 cl</p><p>Une pieuvre géante façon gravure, en vert et violet, avec un titre à l'effet métallisé.</p></div>
+            <img src="assets/creation/rhum.webp" alt="Bouteille Leviathan, Rhum 12 ans d'âge" width="582" height="1204" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-jungle.webp);--gl:#2fae4a;--w:200px" aria-label="Jungle Tropical Dash">
+            <div><p class="eyebrow">Autre création</p><h3>Jungle Tropical Dash</h3><p class="gal-k">IPA · Canette</p><p>Des houblons gorgés de jus sur un vert éclatant.</p></div>
+            <img src="assets/creation/jungle.webp?v=3" alt="Canette Jungle Tropical Dash, IPA" width="470" height="677" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-ail.webp);--gl:#b5b04a;--w:180px" aria-label="Ail et fines herbes">
+            <div><p class="eyebrow">Autre création</p><h3>Ail et fines herbes</h3><p class="gal-k">Épicerie Calorio · Pot en verre</p><p>Des têtes d'ail et du persil sur un fond sombre, pour faire ressortir le jaune et le vert.</p></div>
+            <img src="assets/creation/ail.webp" alt="Pot en verre Ail et fines herbes, Épicerie Calorio" width="1038" height="1286" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-upload.webp);--gl:#4b45d8;--w:112px" aria-label="Upload">
+            <div><p class="eyebrow">Autre création</p><h3>Upload</h3><p class="gal-k">West Coast IPA · Bouteille</p><p>Un crâne rose et violet, avec des éclaboussures vert menthe.</p></div>
+            <img src="assets/creation/upload.webp?v=3" alt="Bouteille Upload, West Coast IPA" width="268" height="775" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-brumae.webp);--gl:#b98a35;--w:232px" aria-label="Brumae N°01 Ambre">
+            <div><p class="eyebrow">Autre création</p><h3>Brumae N°01 Ambre</h3><p class="gal-k">Collection privée · Pot en verre</p><p>Un cadre fin et des lettres dorées sur un bleu presque noir.</p></div>
+            <img src="assets/creation/brumae.webp" alt="Pot en verre Brumae N°01 Ambre, Collection privée" width="1262" height="1326" loading="lazy">
+          </li>
+          <li style="--bg:url(assets/creation/fond-jonathan-thibaut.webp);--gl:#7a5fc8;--w:112px" aria-label="Jonathan x Thibaut">
+            <div><p class="eyebrow">Autre création</p><h3>Jonathan x Thibaut</h3><p class="gal-k">IPA · Bouteille</p><p>Un citron sonné, dans un style cartoon très coloré.</p></div>
+            <img src="assets/creation/jonathan-thibaut.webp?v=3" alt="Bouteille Jonathan x Thibaut, IPA" width="271" height="780" loading="lazy">
+          </li>
+        </ul>
+        <button type="button" class="gal-a gal-p" aria-label="Création précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="gal-a gal-n" aria-label="Création suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="gal-t"><button type="button" aria-label="Voir StarJuice"><img src="assets/creation/canette.webp?v=3" alt="" width="783" height="1129" style="--w:200px" loading="lazy"></button><button type="button" aria-label="Voir Savon Onaé"><img src="assets/creation/savon.webp" alt="" width="484" height="1186" style="--w:158px" loading="lazy"></button><button type="button" aria-label="Voir Galaxy Tropic"><img src="assets/creation/galaxy.webp?v=3" alt="" width="664" height="1218" style="--w:200px" loading="lazy"></button><button type="button" aria-label="Voir La Fabrique gourmande"><img src="assets/creation/cacahuete.webp" alt="" width="477" height="528" style="--w:232px" loading="lazy"></button><button type="button" aria-label="Voir Amasa"><img src="assets/creation/amasa.webp?v=3" alt="" width="422" height="610" style="--w:200px" loading="lazy"></button><button type="button" aria-label="Voir Leviathan"><img src="assets/creation/rhum.webp" alt="" width="582" height="1204" style="--w:200px" loading="lazy"></button><button type="button" aria-label="Voir Jungle Tropical Dash"><img src="assets/creation/jungle.webp?v=3" alt="" width="470" height="677" style="--w:200px" loading="lazy"></button><button type="button" aria-label="Voir Ail et fines herbes"><img src="assets/creation/ail.webp" alt="" width="1038" height="1286" style="--w:180px" loading="lazy"></button><button type="button" aria-label="Voir Upload"><img src="assets/creation/upload.webp?v=3" alt="" width="268" height="775" style="--w:112px" loading="lazy"></button><button type="button" aria-label="Voir Brumae N°01 Ambre"><img src="assets/creation/brumae.webp" alt="" width="1262" height="1326" style="--w:232px" loading="lazy"></button><button type="button" aria-label="Voir Jonathan x Thibaut"><img src="assets/creation/jonathan-thibaut.webp?v=3" alt="" width="271" height="780" style="--w:112px" loading="lazy"></button></div>
+    </div>
+    </div>
+    <div class="step">
+      <div class="step-h"><span aria-hidden="true">4</span><div><h3>Le prix</h3></div></div>
+    <div class="crea-p rv">
+      <div>
+        <h3>Chaque création est faite sur mesure.</h3>
+        <p>Il n'y a donc pas de tarif unique. Le prix est annoncé avant de commencer et dépend surtout de deux choses :</p>
+        <dl>
+          <div><dt>Le point de départ</dt><dd>Vous avez déjà un logo, un visuel ou une charte, ou tout est à créer.</dd></div>
+          <div><dt>La complexité</dt><dd>Le niveau de détail de l'illustration et le nombre de contraintes à respecter sur l'étiquette.</dd></div>
+        </dl>
+      </div>
+      <div class="crea-t">
+        <p class="crea-l">Pour StarJuice</p>
+        <p class="crea-m">220 €</p>
+        <ul>
+          <li>Création complète, depuis zéro</li>
+          <li>Illustration dessinée à la tablette graphique</li>
+          <li>Dessin complexe, riche en détails</li>
+          <li>Mentions, code-barres, lot et date à intégrer</li>
+        </ul>
+        <a class="btn" href="/rdv/">Parler de votre projet</a>
+      </div>
+    </div>
+    <p class="small center">Prix donné pour cet exemple. Toute création se fait sur devis. TVA non applicable, art. 293 B du CGI.</p>
+    </div>
     </div>
     <p class="more-link rv"><a href="creations.html">Voir d'autres créations</a></p>
   </div>
@@ -436,6 +583,7 @@
 }
 </script>
 <script src="couches.js?v=6" defer></script>
-<script src="cas.js?v=1" defer></script>
+<script src="cas.js?v=2" defer></script>
+<script src="galerie.js?v=1" defer></script>
 </body>
 </html>
