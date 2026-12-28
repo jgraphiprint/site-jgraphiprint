@@ -1,48 +1,75 @@
 // Animation « L'étiquette, couche par couche » (cas type).
-// Les plaques viennent des séparations réelles du PDF d'impression (C, M, J, N, ton direct « White », tracé de découpe).
+// Les plaques viennent des séparations réelles du PDF d'impression (C, M, J, N, tons directs, tracé de découpe).
 // Elles sont en niveaux de gris, teintées ici puis superposées en mode produit.
-{
-  const box=document.getElementById('layers'), cv=box.querySelector('canvas'), g=cv.getContext('2d');
+// Un cas par bloc .layers : data-couches="biere" (métallisé, blanc de soutien, vernis) ou "vin" (papier, dorure).
+const CAS={
+  biere:{dir:'assets/',ph:728,support:'Papier métallisé',steps:[['white',.5],['c',1.3],['m',2],['j',2.7],['n',3.4],['varnish',4.3]],die:5.2},
+  vin:{dir:'assets/pinot/',ph:652,support:'Papier',steps:[['c',.5],['m',1.2],['j',1.9],['n',2.6],['foil',3.4]],die:4.3,hit:8.6,motif:[.29,.798]}
+};
+document.querySelectorAll('.layers').forEach(box=>{
+  const cas=CAS[box.dataset.couches], foil=cas.steps.some(s=>s[0]==='foil');
+  const cv=box.querySelector('canvas'), g=cv.getContext('2d');
   const keys=[...box.querySelectorAll('.layers-k li')], replay=box.querySelector('.layers-r');
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PW=1400, PH=728, TOP=7, END=12, SPEED=2; // END et T en secondes, avant accélération
-  const T={white:.5, plates:[1.3,2,2.7,3.4], varnish:4.3, die:5.2, merge:6.8, cut:9.1, sheen:10.2};
+  // la dorure est montrée de plus près : plaques plus fines sur grand écran
+  const HD=foil&&innerWidth>700?1.5:1, PW=1400*HD, PH=cas.ph*HD, TOP=cas.steps.length+1, SPEED=2; // T et END en secondes, avant accélération
+  // hit : instant où la dorure frappe l'étiquette assemblée, entre l'impression et la découpe
+  const cutAt=foil?cas.hit+2.6:cas.die+3.9;
+  const T={die:cas.die, merge:cas.die+1.6, hit:cas.hit, cut:cutAt, sheen:cutAt+1.1}, END=cutAt+2.9;
+  const NAMES={white:'Blanc de soutien',c:'Cyan',m:'Magenta',j:'Jaune',n:'Noir',varnish:'Vernis',foil:'Dorure (Foil)'};
   const clamp=v=>Math.min(1,Math.max(0,v)), mix=(a,b,k)=>a+(b-a)*k;
   const out=k=>1-(1-k)**3, inOut=k=>k<.5?4*k**3:1-(-2*k+2)**3/2;
   const at=(t,start,dur,ease=out)=>ease(clamp((t-start)/dur));
 
   const sheet=(paint,w=PW,h=PH)=>{const c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'));return c};
-  const load=n=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=`assets/couche-${n}.webp`});
+  const load=n=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=`${cas.dir}couche-${n}.webp`});
   let L=null, W=0, H=0, time=0, raf=0, pointer=null;
 
   const metal=(c,w,h)=>{const m=c.createLinearGradient(0,0,w,h*.6);
     [[0,'#aeb4c2'],[.18,'#eef0f5'],[.34,'#b9bfcc'],[.52,'#f7f8fb'],[.7,'#a9afbe'],[.86,'#e6e9f0'],[1,'#b3b9c7']].forEach(s=>m.addColorStop(...s));return m};
 
+  const gold=c=>{const m=c.createLinearGradient(0,0,PW,PH*.5);
+    for(let i=0;i<=10;i++)m.addColorStop(i/10,i%2?'#d3ab52':'#94691f');return m};
+  const paper=c=>{const m=c.createLinearGradient(0,0,PW,PH);
+    [[0,'#fefefd'],[.5,'#f9f7f3'],[1,'#fefdfb']].forEach(s=>m.addColorStop(...s));return m};
+
   const prepare=async()=>{
-    const [shape,white,die,lines,final,...plates]=await Promise.all(['forme','blanc','decoupe','filets','finale','c','m','j','n'].map(load));
+    // spot : le ton direct du cas (blanc de soutien ou dorure)
+    const [shape,die,lines,spot,final,...inks]=await Promise.all(['forme','decoupe','filets',foil?'dorure':'blanc',foil?'forme':'finale','c','m','j','n'].map(load));
     const cut=(c,op,img)=>{c.globalCompositeOperation=op;c.drawImage(img,0,0,PW,PH);c.globalCompositeOperation='source-over'};
     const tint=(img,ink)=>sheet(c=>{c.drawImage(img,0,0,PW,PH);c.globalCompositeOperation='screen';c.fillStyle=ink;c.fillRect(0,0,PW,PH);cut(c,'destination-in',shape)});
     const flat=(img,color)=>sheet(c=>{c.fillStyle=color;c.fillRect(0,0,PW,PH);cut(c,'destination-in',img)});
-    const support=sheet(c=>{c.fillStyle=metal(c,PW,PH);c.fillRect(0,0,PW,PH)});
+    const support=sheet(c=>{c.fillStyle=foil?paper(c):metal(c,PW,PH);c.fillRect(0,0,PW,PH);if(foil)cut(c,'destination-in',shape)});
+    const plates=inks.map((p,i)=>tint(p,['#009fe3','#e6007e','#ffed00','#1d1d1b'][i]));
+    const leaf=foil&&sheet(c=>{c.fillStyle=gold(c);c.fillRect(0,0,PW,PH);cut(c,'destination-in',spot)});
     // feuille imprimée complète, avec fond perdu et support autour
-    const printed=sheet(c=>{c.drawImage(support,0,0);const f=sheet(d=>{d.drawImage(final,0,0,PW,PH);d.globalCompositeOperation='destination-in';d.drawImage(shape,0,0,PW,PH)});c.drawImage(f,0,0)});
+    const printed=sheet(c=>{c.drawImage(support,0,0);
+      if(foil){c.globalCompositeOperation='multiply';plates.forEach(p=>c.drawImage(p,0,0));return}
+      const f=sheet(d=>{d.drawImage(final,0,0,PW,PH);d.globalCompositeOperation='destination-in';d.drawImage(shape,0,0,PW,PH)});c.drawImage(f,0,0)});
+    // dorure posée : un liseré sombre et un liseré clair donnent le creux de la frappe
+    const gilt=foil&&sheet(c=>{c.globalAlpha=.55;c.drawImage(flat(spot,'#5d4212'),0,-1.4*HD);c.globalAlpha=1;c.drawImage(flat(spot,'#fff'),0,1.2*HD);c.drawImage(leaf,0,0)});
+    const done=foil?sheet(c=>{c.drawImage(printed,0,0);c.drawImage(gilt,0,0)}):printed;
     // contour : la forme pleine moins la même forme légèrement réduite
-    const edge=color=>sheet(c=>{c.fillStyle=color;c.fillRect(0,0,PW,PH);cut(c,'destination-in',shape);
+    const edge=color=>sheet(c=>{
+      if(foil){for(const [x,y] of [[-2,0],[2,0],[0,-2],[0,2]])c.drawImage(shape,x,y,PW,PH);c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,PW,PH);cut(c,'destination-out',shape);return}
+      c.fillStyle=color;c.fillRect(0,0,PW,PH);cut(c,'destination-in',shape);
       c.globalCompositeOperation='destination-out';c.drawImage(shape,3,3,PW-6,PH-6)});
     L={
-      die, support, printed,
-      label:sheet(c=>{c.drawImage(printed,0,0);cut(c,'destination-in',die)}),
-      waste:sheet(c=>{c.drawImage(printed,0,0);cut(c,'destination-out',die)}),
+      die, support, printed, done, gilt,
+      label:sheet(c=>{c.drawImage(done,0,0);cut(c,'destination-in',die)}),
+      waste:sheet(c=>{c.drawImage(done,0,0);cut(c,'destination-out',die)}),
       lines:flat(lines,'#009fe3'),
-      film:flat(shape,'#fff'), white:flat(white,'#fff'), pink:flat(white,'#e5afd1'), edge:edge('#5e63a6'),
-      plates:plates.map((p,i)=>tint(p,['#009fe3','#e6007e','#ffed00','#1d1d1b'][i])),
+      film:flat(shape,'#fff'), white:flat(spot,'#fff'), pink:flat(spot,'#e5afd1'), edge:edge('#5e63a6'),
+      edge2:foil&&sheet(c=>{for(const [x,y] of [[-2,0],[2,0],[0,-2],[0,2]])c.drawImage(die,x,y,PW,PH);c.globalCompositeOperation='source-in';c.fillStyle='#5e63a6';c.fillRect(0,0,PW,PH);cut(c,'destination-out',die)}),
+      leaf, plates:{c:plates[0],m:plates[1],j:plates[2],n:plates[3]},
       varnish:sheet(c=>{c.fillStyle='rgba(176,190,232,.30)';c.fillRect(0,0,PW,PH);
         for(const [x,w,o] of [[180,150,.55],[380,40,.45],[860,230,.5],[1140,50,.4]]){c.fillStyle=`rgba(255,255,255,${o})`;c.beginPath();c.moveTo(x+260,0);c.lineTo(x+260+w,0);c.lineTo(x+w-100,PH);c.lineTo(x-100,PH);c.fill()}
         cut(c,'destination-in',shape)}),
-      reserve:sheet(c=>{c.drawImage(die,0,0,PW,PH);cut(c,'destination-out',white)}),
+      // zones brillantes : le métal en réserve, ou la dorure
+      reserve:foil?flat(spot,'#fff'):sheet(c=>{c.drawImage(die,0,0,PW,PH);cut(c,'destination-out',spot)}),
       shine:sheet(c=>{const b=c.createLinearGradient(480,120,900,330);
         [[0,0],[.12,.6],[.26,0],[.44,.1],[.56,.7],[.7,.05],[.86,.55],[1,0]].forEach(([p,o])=>b.addColorStop(p,`rgba(255,255,255,${o})`));
-        c.fillStyle=b;c.fillRect(0,0,PW,PH);cut(c,'destination-in',die);cut(c,'destination-out',white)}),
+        c.fillStyle=b;c.fillRect(0,0,PW,PH);cut(c,'destination-in',die);cut(c,foil?'destination-in':'destination-out',spot)}),
       glint:sheet(()=>{},PW/2,PH/2)
     };
   };
@@ -67,36 +94,56 @@
     const ph=.42*(wide*Math.sin(.27)+wide*PH/PW*Math.cos(.27));
     const gap=(H-ph-24)/TOP*(1-k);
     const cx=mix(small?W*.345:W*.43,W/2,k), base=mix(H-ph/2-12,H/2,k);
-    const place=(z,dx,dy)=>{const c=Math.cos(rot)*s*dpr, n=Math.sin(rot)*s*dpr;
-      g.setTransform(c,n*squash,-n,c*squash,(cx+dx)*dpr,(base-z*gap+dy)*dpr)};
+    // dorure : la vue s'approche du motif, puis l'étiquette s'enfonce sous la frappe et revient
+    const near=foil?at(t,T.hit-1.5,1.1,inOut)*(1-at(t,T.cut-1,.9,inOut)):0, since=t-T.hit;
+    const press=foil&&since>0?Math.exp(-3.6*since)*Math.cos(8*since):0;
+    const zoom=(1+(small?1.3:.65)*near)*(1-.022*press), [mx,my]=(cas.motif||[.5,.5]).map((v,i)=>(v-.5)*(i?PH:PW));
+    const fx=-mx*s*zoom*near*.85, fy=-my*s*zoom*near*.4+7*press;
+    const place=(z,dx,dy)=>{const c=Math.cos(rot)*s*zoom*dpr, n=Math.sin(rot)*s*zoom*dpr;
+      g.setTransform(c,n*squash,-n,c*squash,(cx+dx+fx)*dpr,(base-z*gap+dy+fy)*dpr)};
     const put=(img,mode='source-over',a=1)=>{if(a<=0)return;g.globalCompositeOperation=mode;g.globalAlpha=a;g.drawImage(img,-PW/2,-PH/2,PW,PH)};
+    // le motif doré, suspendu au-dessus de l'étiquette (q=0), s'abat d'un coup sec (q=1)
+    const strike=(a,q)=>{if(a<=0)return;
+      const up=1-q, z=1+.3*up;
+      place(0,0,-(small?5:9)*up);
+      g.save();g.translate(mx,my);g.scale(z,z);g.translate(-mx,-my);
+      g.shadowColor=`rgba(40,30,20,${.45*a})`;g.shadowBlur=(6+22*up)*dpr;g.shadowOffsetY=(2+(small?16:30)*up)*dpr;
+      put(L.leaf,'source-over',a);g.restore();place(0,0,0)};
     const names=[], label=(txt,z,a)=>names.push([txt,z,a]);
     const loose=1-k, f=at(t,T.merge+1,.5,x=>x), u=at(t,T.cut,1,inOut);
     // une couche qui descend à sa place dans la pile ; renvoie son opacité
     const drop=(z,start,name)=>{const a=at(t,start,.8);if(a>0){place(z,0,-(1-a)*70);label(name,z,a)}return a};
 
     if(f<1){
-      // support métallisé
       const s0=at(t,0,.5);
-      place(0,0,0);put(L.support,'source-over',s0);label('Papier métallisé',0,s0);
-      // blanc de soutien, montré en rose tant que les couches sont séparées
-      const w=drop(1,T.white,'Blanc de soutien');
-      put(L.white,'source-over',w);put(L.pink,'source-over',w*loose);put(L.edge,'source-over',w*.35*loose);
-      ['Cyan','Magenta','Jaune','Noir'].forEach((n,i)=>{const a=drop(i+2,T.plates[i],n);
-        put(L.film,'source-over',a*.62*loose);put(L.plates[i],'multiply',a);put(L.edge,'source-over',a*.35*loose)});
-      const v=drop(6,T.varnish,'Vernis');
-      put(L.varnish,'source-over',v*loose);put(L.edge,'source-over',v*.5*loose);
+      place(0,0,0);put(L.support,'source-over',s0);if(foil)put(L.edge,'source-over',s0*.5);label(cas.support,0,s0);
+      cas.steps.forEach(([kind,start],i)=>{
+        const a=drop(i+1,start,NAMES[kind]);
+        // blanc de soutien, montré en rose tant que les couches sont séparées
+        if(kind==='white'){put(L.white,'source-over',a);put(L.pink,'source-over',a*loose);put(L.edge,'source-over',a*.35*loose)}
+        else if(kind==='varnish'){put(L.varnish,'source-over',a*loose);put(L.edge,'source-over',a*.5*loose)}
+        else{put(L.film,'source-over',a*.62*loose);
+          // la dorure ne se fond pas avec les encres : elle attend la frappe
+          if(kind==='foil')put(L.gilt,'source-over',a*clamp(1-k*2));else put(L.plates[kind],'multiply',a);
+          put(L.edge,'source-over',a*.35*loose)}
+      });
     }
     if(f>0){
       // feuille imprimée, puis découpe : le fond perdu se détache et il reste l'étiquette
       place(0,0,0);
       if(u<1){
-        if(u===0)put(L.printed,'source-over',f);
+        if(u===0)put(foil&&since>=0?L.done:L.printed,'source-over',f);
         else{g.save();g.scale(1+.07*u,1+.07*u);put(L.waste,'source-over',1-u);g.restore();put(L.label)}
       }else put(L.label);
-      put(L.shine,'source-over',f*.8);
-      const sweep=pointer??mix(-.25,1.25,at(t,T.sheen,1.6,inOut));
-      put(glint(sweep,L.die,.22));put(glint(sweep,L.reserve,.95));
+      if(foil&&u===1)put(L.edge2,'source-over',.5);
+      if(foil&&since<0)strike(clamp((t-T.hit+.95)/.45),at(t,T.hit-.3,.3,v=>v**3));
+      if(!foil||since>=0)put(L.shine,'source-over',f*.8);
+      // éclat doré bref au moment de la frappe
+      if(foil&&since>=0&&since<1.4){const e=Math.exp(-3*since);g.save();g.shadowColor=`rgba(226,170,60,${e})`;g.shadowBlur=(14+40*(1-e))*dpr;put(L.leaf,'source-over',e);g.restore();g.globalAlpha=1}
+      const gilding=foil&&t<T.cut;
+      const sweep=pointer??(gilding?mix(.02,.62,at(t,T.hit+.35,1.5,inOut)):mix(-.25,1.25,at(t,T.sheen,1.6,inOut)));
+      if(!gilding)put(glint(sweep,L.die,.22));
+      if(!foil||since>=0)put(glint(sweep,L.reserve,foil?.62:.95));
     }
     // découpe (filet continu) et marge de sécurité (filet discontinu)
     const d=drop(TOP,T.die,small?'Découpe':'Découpe et marge');
@@ -109,7 +156,7 @@
       if(!small){g.strokeStyle='#5e63a6';g.lineWidth=1;g.beginPath();g.moveTo(cx+half-6,y);g.lineTo(lx-8,y);g.stroke()}
       g.fillStyle='#2a2b61';g.fillText(n,lx,y)}
     g.globalAlpha=1;
-    [T.white,...T.plates,T.varnish,T.die].forEach((s,i)=>keys[i].classList.toggle('on',t>s+.2));
+    [...cas.steps.map(s=>s[1]),T.die].forEach((s,i)=>keys[i].classList.toggle('on',t>s+.2));
   };
 
   const play=()=>{cancelAnimationFrame(raf);pointer=null;let last=0;time=0;
@@ -131,4 +178,4 @@
   near.observe(box);
   const view=new IntersectionObserver(es=>{if(seen||!es.some(e=>e.isIntersecting))return;seen=true;view.disconnect();start()},{threshold:.45});
   view.observe(cv);
-}
+});
