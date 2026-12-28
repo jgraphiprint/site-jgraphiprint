@@ -610,3 +610,35 @@ footer a{color:#fff}
 .fix-key img{width:100%;border-radius:12px}
 .fix-key figcaption{font-size:14px;color:var(--mute);margin-top:6px}
 @media (max-width:900px){.fix .fix-key{grid-template:"t" auto "a" auto "b" auto/minmax(0,1fr);padding:20px}}
+
+/* cas création : brief, illustration, étiquette à plat, canette */
+.crea{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.crea-b{background:var(--paper);border-radius:22px;padding:40px;display:flex;flex-direction:column;justify-content:center}
+.crea h3,.crea-e h3,.crea-f h3{font-size:clamp(26px,2.6vw,34px);font-weight:900}
+.crea-b p{margin-bottom:.9em}
+.crea-b .crea-n{margin:14px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.crea-i{margin:0;position:relative;border-radius:22px;overflow:hidden;background:#120a2a}
+.crea-i img{width:100%;height:100%;min-height:100%;object-fit:cover}
+.crea-i figcaption{position:absolute;inset:auto 0 0;padding:90px 32px 28px;color:#fff;background:linear-gradient(transparent,rgba(14,7,34,.88) 60%)}
+.crea-i .eyebrow,.crea-f .eyebrow{display:block;color:#ffb0ae}
+.crea-e{margin-top:32px;background:var(--paper);border-radius:22px;padding:48px 40px 40px;text-align:center}
+.crea-e>img{width:100%;max-width:1100px;margin:32px auto 36px;filter:drop-shadow(0 18px 28px rgba(29,30,72,.22))}
+.crea-e ul{list-style:none;padding:0;margin:0 auto;max-width:1100px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:left}
+.crea-e h4{margin-bottom:4px;font-size:21px}
+.crea-e li p{margin:0;font-size:16px;color:var(--mute)}
+.crea-f{overflow:hidden;margin-top:32px;border-radius:22px;padding:48px 64px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;background:linear-gradient(90deg,rgba(14,7,34,.9),rgba(14,7,34,.72) 45%,rgba(14,7,34,.05)),url(assets/starjuice/fond.webp) center/cover}
+.crea-f h3{color:#fff;font-size:clamp(30px,3.2vw,42px)}
+.crea-f p:not(.eyebrow){max-width:42ch;margin-bottom:28px}
+.crea-f img{height:560px;width:auto;margin:0 auto;filter:drop-shadow(0 24px 30px rgba(8,3,22,.55))}
+@media (max-width:900px){
+  .crea{grid-template-columns:minmax(0,1fr);gap:20px}
+  .crea-b{padding:28px 24px}
+  .crea-e,.crea-f{margin-top:20px}
+  .crea-i figcaption{padding:56px 24px 20px;font-size:15px}
+  .crea-e{padding:32px 16px 28px}
+  .crea-e ul{grid-template-columns:minmax(0,1fr);gap:18px;padding:0 8px}
+  .crea-e>img{margin:22px auto 26px}
+  .crea-f{grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 24px;background:linear-gradient(rgba(14,7,34,.9),rgba(14,7,34,.72) 45%,rgba(14,7,34,.15)),url(assets/starjuice/fond.webp) center/cover}
+  .crea-f img{height:440px}
+  .cases-l button:last-child:nth-child(odd){grid-column:1/-1}
+}
