@@ -427,17 +427,20 @@ footer a{color:#fff}
 .steps span:not(:last-child){margin-bottom:20px}
 /* vidéo de la méthode : 16:9 sur ordinateur, 4:5 sur téléphone */
 .meth-v{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:center;margin-top:72px;padding:32px 32px 32px 44px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
-.meth-v[hidden],.meth-f button[hidden]{display:none}
+.meth-f button[hidden]{display:none}
 .meth-t h3{color:#fff;font-size:32px;margin-bottom:12px}
 .meth-t p{margin:0;color:rgba(255,255,255,.78)}
 .meth-f{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--blue-d)}
-.meth-f video{display:block;width:100%;height:100%;object-fit:cover}
-.meth-f button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.meth-f video{display:block;width:100%;height:100%;object-fit:contain}
+.meth-f button>*{grid-area:1/1}
+.meth-f picture,.meth-f img{display:block;width:100%;height:100%;object-fit:cover}
+.meth-f picture{position:absolute;inset:0}
+.meth-f button{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:end start}
 .meth-f button:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:12px}
-.meth-f svg{width:76px;height:76px;padding:20px;border-radius:50%;background:var(--red);fill:#fff;transition:background .2s}
+.meth-f svg{position:relative;width:72px;height:72px;padding:18px;margin:24px;border-radius:50%;background:var(--red);fill:#fff;transition:background .2s}
 .meth-f button:hover svg{background:#d84c50}
 @media (max-width:900px){.meth-v{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:56px;padding:28px 20px 20px}.meth-t h3{font-size:28px}}
-@media (max-width:640px){.meth-f{aspect-ratio:4/5}.steps .btn{margin-bottom:16px}}
+@media (max-width:640px){.meth-f{aspect-ratio:4/5}.meth-f svg{width:56px;height:56px;padding:14px;margin:14px}.steps .btn{margin-bottom:16px}}
 
 /* Diagnostic offert (formulaire Tally) */
 .offer-diag{border:2px solid var(--red)}
