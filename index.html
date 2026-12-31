@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="fonts/BarlowSemiCondensed-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=2">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -109,11 +109,16 @@
     </div>
     <p class="steps-t rv">La méthode</p>
     <ol class="rv steps">
-      <li><b>Échange</b><span>Vos références, votre imprimeur, vos blocages.</span></li>
-      <li><b>Contrôle</b><span>Vous déposez vos fichiers, je vous remets un rapport avec une ou plusieurs propositions.</span></li>
+      <li><b>Échange</b><span>Vos références, votre imprimeur, vos blocages.</span><a class="btn" href="/rdv/">Réserver un rendez-vous</a></li>
+      <li><b>Contrôle</b><span>Vous déposez vos fichiers, je vous remets un rapport avec une ou plusieurs propositions.</span><a class="btn btn-ghost" href="https://tally.so/r/xVQkad" target="_blank" rel="noopener" data-tally-open="xVQkad" data-tally-layout="modal" data-tally-width="640" data-tally-overlay="1">Diagnostic offert</a></li>
       <li><b>Correction</b><span>Je corrige après validation.</span></li>
       <li><b>Livraison</b><span>Vos fichiers prêts à imprimer, dans un dossier partagé.</span></li>
     </ol>
+    <!-- Vidéo de la méthode : 16:9, ou 4:5 sur téléphone ; chargée au clic seulement -->
+    <div class="rv meth-v">
+      <div class="meth-t"><h3>La méthode en vidéo</h3><p>Un échange de vive voix ou un dépôt de fichiers : voyez comment se déroule votre demande, jusqu'à la livraison.</p></div>
+      <div class="meth-f"><video preload="none" playsinline></video><button type="button" aria-label="Lire la vidéo de la méthode (45 secondes, sans son)"><picture><source media="(max-width:640px)" srcset="assets/methode-4x5.webp"><img src="assets/methode-16x9.webp" alt="" loading="lazy"></picture><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+    </div>
   </div>
 </section>
 
@@ -567,6 +572,8 @@
         card.style.transform=`perspective(900px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-4px)`;
         card.style.setProperty('--gx',(x+.5)*100+'%');card.style.setProperty('--gy',(y+.5)*100+'%')});
       card.addEventListener('pointerleave',()=>{card.style.transform=''})});
+    const mv=document.querySelector('.meth-f video'),mb=document.querySelector('.meth-f button');
+    mb.addEventListener('click',()=>{mv.src='assets/methode-'+(matchMedia('(max-width:640px)').matches?'4x5':'16x9')+'.mp4';mb.hidden=true;mv.controls=true;mv.focus();mv.play()});
     const steps=document.querySelector('.steps');
     addEventListener('scroll',()=>{const r=steps.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.5)));steps.style.setProperty('--k',k);steps.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('on',k>=i/3-.001))},{passive:true});
   }
