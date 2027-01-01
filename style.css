@@ -811,4 +811,4 @@ footer a{color:#fff}
   .meth-p figcaption{width:auto;padding:0 20px;margin-top:-24px}
 }
 .meth-v:before{content:"";position:absolute;z-index:1;left:44px;top:0;width:56px;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
-@media (max-width:900px){.meth-v:before{left:20px}}
+@media (max-width:900px){.meth-v:before{display:none}}
