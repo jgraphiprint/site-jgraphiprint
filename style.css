@@ -794,3 +794,21 @@ footer a{color:#fff}
 @media (max-width:640px){.who .for-l{grid-template-columns:minmax(0,1fr)}.who .mission{text-align:left}}
 /* garanties et contact se suivent : un filet les sépare */
 .guar-s+.cta{border-top:1px solid rgba(255,255,255,.14)}
+
+/* photo intégrée au cadre translucide de la vidéo : elle se fond dans le verre, sans bloc à part */
+.meth-v{position:relative;overflow:hidden;padding-top:0}
+.meth-p{position:relative;grid-column:1/-1;display:grid;align-items:center;min-height:400px;margin:0 -32px -48px -44px}
+.meth-p img{position:absolute;right:0;top:0;width:64%;height:100%;object-fit:cover;object-position:50% 74%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 50%),linear-gradient(0deg,transparent 0,#000 34%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 50%),linear-gradient(0deg,transparent 0,#000 34%);mask-composite:intersect}
+.meth-p figcaption{position:relative;width:42%;padding:32px 0 32px 44px}
+.meth-p h3{color:#fff;font-size:clamp(30px,2.9vw,42px);margin-bottom:14px}
+.meth-p p{margin:0;color:rgba(255,255,255,.78)}
+@media (min-width:1700px){.meth-p{min-height:500px}}
+@media (max-width:900px){
+  .meth-p{display:block;min-height:0;margin:0 -20px 4px}
+  .meth-p img{position:static;width:100%;height:auto;aspect-ratio:5/4;object-position:50% 72%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 34%);mask-image:linear-gradient(0deg,transparent 0,#000 34%)}
+  .meth-p figcaption{width:auto;padding:0 20px;margin-top:-24px}
+}
+.meth-v:before{content:"";position:absolute;z-index:1;left:44px;top:0;width:56px;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+@media (max-width:900px){.meth-v:before{left:20px}}
