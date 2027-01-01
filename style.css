@@ -777,3 +777,20 @@ footer a{color:#fff}
 }
 .step .crea-e>img{margin-top:0}
 @media (max-width:900px){.case-next{max-width:calc(100% - 40px);padding-inline:20px}}
+
+/* « Qui je suis » et « Pour qui » réunis */
+.who{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px 88px;align-items:center}
+.who .about-ph{margin:0 22px 22px 0;max-width:420px}
+.who-l{width:100%;max-width:442px}
+.who .facts{margin:44px 0 0;max-width:none}
+.who-h{margin:32px 0 20px;font-size:24px}
+.who .for-l{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.who .for-l li{padding:24px 22px 22px}
+.who .for-l svg{width:34px;height:34px;margin-bottom:14px}
+.who .for-l p{font-size:18px}
+.who .for-l .fn{font-size:38px;top:16px;right:18px}
+.who .mission{grid-column:1/-1;text-align:center;padding:24px}
+@media (max-width:900px){.who{grid-template-columns:minmax(0,1fr);gap:40px}.who-l{justify-self:center;width:100%;max-width:420px}.who .about-ph{max-width:320px;margin-inline:auto}.who .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.who .for-l{grid-template-columns:minmax(0,1fr)}.who .mission{text-align:left}}
+/* garanties et contact se suivent : un filet les sépare */
+.guar-s+.cta{border-top:1px solid rgba(255,255,255,.14)}
